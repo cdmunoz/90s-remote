@@ -56,8 +56,7 @@ void main() {
     });
 
     test('goes sending → error on Failure', () async {
-      when(repo.play())
-          .thenAnswer((_) async => const Failure('IR send error'));
+      when(repo.play()).thenAnswer((_) async => const Failure('IR send error'));
 
       await vm.onPlay();
 
@@ -91,8 +90,7 @@ void main() {
     });
 
     test('errors when repo.pause() fails', () async {
-      when(repo.pause())
-          .thenAnswer((_) async => const Failure('network timeout'));
+      when(repo.pause()).thenAnswer((_) async => const Failure('network timeout'));
 
       await vm.onPause();
 
@@ -127,8 +125,7 @@ void main() {
     });
 
     test('shows error when repo.openClose() fails', () async {
-      when(repo.openClose())
-          .thenAnswer((_) async => const Failure('eject failed'));
+      when(repo.openClose()).thenAnswer((_) async => const Failure('eject failed'));
 
       await vm.onOpenClose();
 

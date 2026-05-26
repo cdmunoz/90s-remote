@@ -109,8 +109,7 @@ void main() {
     setUp(() => useCase = SetInputUseCase(repo));
 
     test('calls repo.setInput with correct input', () async {
-      when(repo.setInput(SherwoodInput.cd))
-          .thenAnswer((_) async => voidSuccess);
+      when(repo.setInput(SherwoodInput.cd)).thenAnswer((_) async => voidSuccess);
 
       final result = await useCase.execute(SherwoodInput.cd);
 
@@ -146,8 +145,7 @@ void main() {
     setUp(() => useCase = SetSurroundModeUseCase(repo));
 
     test('calls repo.setSurroundMode with correct mode', () async {
-      when(repo.setSurroundMode(SherwoodSurroundMode.heavy))
-          .thenAnswer((_) async => voidSuccess);
+      when(repo.setSurroundMode(SherwoodSurroundMode.heavy)).thenAnswer((_) async => voidSuccess);
 
       final result = await useCase.execute(SherwoodSurroundMode.heavy);
 
@@ -157,8 +155,7 @@ void main() {
 
     test('passes through all surround modes', () async {
       for (final mode in SherwoodSurroundMode.values) {
-        when(repo.setSurroundMode(mode))
-            .thenAnswer((_) async => voidSuccess);
+        when(repo.setSurroundMode(mode)).thenAnswer((_) async => voidSuccess);
 
         final result = await useCase.execute(mode);
 

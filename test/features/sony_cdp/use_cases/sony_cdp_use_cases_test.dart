@@ -82,8 +82,7 @@ void main() {
     });
 
     test('returns Failure when IR send fails', () async {
-      when(repo.stop())
-          .thenAnswer((_) async => const Failure('IR error'));
+      when(repo.stop()).thenAnswer((_) async => const Failure('IR error'));
 
       final result = await useCase.execute(NoParams.instance);
 

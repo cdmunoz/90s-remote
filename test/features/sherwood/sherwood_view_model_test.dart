@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:remote_control/core/result.dart';
-import 'package:remote_control/core/use_case.dart';
 import 'package:remote_control/features/sherwood/domain/models/sherwood_input.dart';
 import 'package:remote_control/features/sherwood/domain/models/sherwood_surround_mode.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/mute_toggle_use_case.dart';
@@ -58,8 +57,7 @@ void main() {
     });
 
     test('goes sending → error on Failure', () async {
-      when(repo.volumeUp())
-          .thenAnswer((_) async => const Failure('device unreachable'));
+      when(repo.volumeUp()).thenAnswer((_) async => const Failure('device unreachable'));
 
       await vm.onVolumeUp();
 
@@ -114,8 +112,7 @@ void main() {
 
   group('onSetInput', () {
     test('updates currentInput on success', () async {
-      when(repo.setInput(SherwoodInput.cd))
-          .thenAnswer((_) async => voidSuccess);
+      when(repo.setInput(SherwoodInput.cd)).thenAnswer((_) async => voidSuccess);
 
       await vm.onSetInput(SherwoodInput.cd);
 
@@ -124,8 +121,7 @@ void main() {
     });
 
     test('does NOT update currentInput on failure', () async {
-      when(repo.setInput(SherwoodInput.tuner))
-          .thenAnswer((_) async => const Failure('IR failed'));
+      when(repo.setInput(SherwoodInput.tuner)).thenAnswer((_) async => const Failure('IR failed'));
 
       await vm.onSetInput(SherwoodInput.tuner);
 
@@ -148,8 +144,7 @@ void main() {
 
   group('onSetSurroundMode', () {
     test('updates currentMode on success', () async {
-      when(repo.setSurroundMode(SherwoodSurroundMode.heavy))
-          .thenAnswer((_) async => voidSuccess);
+      when(repo.setSurroundMode(SherwoodSurroundMode.heavy)).thenAnswer((_) async => voidSuccess);
 
       await vm.onSetSurroundMode(SherwoodSurroundMode.heavy);
 
