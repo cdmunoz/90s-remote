@@ -42,10 +42,8 @@ class SherwoodViewModel extends ChangeNotifier {
   bool get isBusy => _state == CommandState.sending;
 
   Future<void> onVolumeUp() => _run(() => _volumeUp.execute(NoParams.instance));
-  Future<void> onVolumeDown() =>
-      _run(() => _volumeDown.execute(NoParams.instance));
-  Future<void> onMuteToggle() =>
-      _run(() => _muteToggle.execute(NoParams.instance));
+  Future<void> onVolumeDown() => _run(() => _volumeDown.execute(NoParams.instance));
+  Future<void> onMuteToggle() => _run(() => _muteToggle.execute(NoParams.instance));
 
   Future<void> onSetInput(SherwoodInput input) async {
     final result = await _runWithResult(() => _setInput.execute(input));
@@ -73,7 +71,7 @@ class SherwoodViewModel extends ChangeNotifier {
         _scheduleIdleReset();
         return true;
       },
-      failure: (msg) {
+      failure: (String msg) {
         _errorMessage = msg;
         _setState(CommandState.error);
         _scheduleIdleReset();
