@@ -80,7 +80,7 @@ class RemoteControlApp extends StatelessWidget {
           colorSchemeSeed: Colors.indigo,
           useMaterial3: true,
         ),
-        localizationsDelegates: [
+        localizationsDelegates: const [
           S.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
@@ -107,7 +107,7 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.settings),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
             ),
           ),
         ],
@@ -125,7 +125,7 @@ class HomeScreen extends StatelessWidget {
               color: Colors.indigo,
               onTap: () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const SherwoodScreen()),
+                MaterialPageRoute<void>(builder: (_) => const SherwoodScreen()),
               ),
             ),
             const SizedBox(height: 16),
@@ -136,7 +136,7 @@ class HomeScreen extends StatelessWidget {
               color: Colors.teal,
               onTap: () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const SonyCdpScreen()),
+                MaterialPageRoute<void>(builder: (_) => const SonyCdpScreen()),
               ),
             ),
           ],
@@ -175,7 +175,7 @@ class _DeviceCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.12),
+                  color: color.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: color, size: 36),
@@ -185,13 +185,9 @@ class _DeviceCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title,
-                        style: const TextStyle(
-                            fontSize: 17, fontWeight: FontWeight.bold)),
+                    Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 4),
-                    Text(subtitle,
-                        style: const TextStyle(
-                            fontSize: 13, color: Colors.black54)),
+                    Text(subtitle, style: const TextStyle(fontSize: 13, color: Colors.black54)),
                   ],
                 ),
               ),
