@@ -1,0 +1,87 @@
+{
+  "@@locale": "es_MX",
+
+  "appTitle": "Classic Remote 90s",
+  "@appTitle": { "description": "App bar title shown on the home screen" },
+
+  "homeSherwoodTitle": "Sherwood RD-6105",
+  "@homeSherwoodTitle": { "description": "Device card title for the Sherwood AV receiver" },
+
+  "homeSherwoodSubtitle": "AV Receiver · Volumen e inputs",
+  "@homeSherwoodSubtitle": { "description": "Device card subtitle for the Sherwood AV receiver" },
+
+  "homeSonyTitle": "Sony CDP-M202",
+  "@homeSonyTitle": { "description": "Device card title for the Sony CD player" },
+
+  "homeSonySubtitle": "CD Player · Transport y navegación",
+  "@homeSonySubtitle": { "description": "Device card subtitle for the Sony CD player" },
+
+  "sonyCdpScreenTitle": "Sony CDP-M202",
+  "@sonyCdpScreenTitle": { "description": "App bar title for the Sony CDP screen" },
+
+  "sonyCdpOpenClose": "Open / Close",
+  "@sonyCdpOpenClose": { "description": "Button label for the CD tray open/close action" },
+
+  "sonyCdpPrev": "Anterior",
+  "@sonyCdpPrev": { "description": "Button label for the previous track action" },
+
+  "sonyCdpPlay": "Play",
+  "@sonyCdpPlay": { "description": "Button label for the play action" },
+
+  "sonyCdpNext": "Siguiente",
+  "@sonyCdpNext": { "description": "Button label for the next track action" },
+
+  "sonyCdpPause": "Pausa",
+  "@sonyCdpPause": { "description": "Button label for the pause action" },
+
+  "sonyCdpStop": "Stop",
+  "@sonyCdpStop": { "description": "Button label for the stop action" },
+
+  "sherwoodScreenTitle": "Sherwood RD-6105",
+  "@sherwoodScreenTitle": { "description": "App bar title for the Sherwood screen" },
+
+  "sherwoodPower": "Power",
+  "@sherwoodPower": { "description": "Button label for the power toggle action" },
+
+  "sherwoodMute": "Mute",
+  "@sherwoodMute": { "description": "Button label for the mute toggle action" },
+
+  "sherwoodSectionVolume": "Volumen",
+  "@sherwoodSectionVolume": { "description": "Section label for the volume controls" },
+
+  "sherwoodVolDown": "Vol −",
+  "@sherwoodVolDown": { "description": "Button label for volume down" },
+
+  "sherwoodVolUp": "Vol +",
+  "@sherwoodVolUp": { "description": "Button label for volume up" },
+
+  "sherwoodSectionInput": "Entrada",
+  "@sherwoodSectionInput": { "description": "Section label for the input selector" },
+
+  "sherwoodSectionSurround": "Modo Surround",
+  "@sherwoodSectionSurround": { "description": "Section label for the surround mode selector" },
+
+  "settingsScreenTitle": "Configuración",
+  "@settingsScreenTitle": { "description": "App bar title for the settings screen" },
+
+  "settingsBroadlinkSectionTitle": "Broadlink RM4 Mini",
+  "@settingsBroadlinkSectionTitle": { "description": "Settings section title for the Broadlink device" },
+
+  "settingsBroadlinkDesc": "Ingresa la IP del dispositivo en tu red WiFi local. Puedes encontrarla en la app Broadlink o en tu router.",
+  "@settingsBroadlinkDesc": { "description": "Help text explaining how to find the Broadlink device IP" },
+
+  "settingsIpLabel": "Dirección IP",
+  "@settingsIpLabel": { "description": "Label for the IP address text field" },
+
+  "settingsSaveAndTest": "Guardar y probar conexión",
+  "@settingsSaveAndTest": { "description": "Button label to save the IP and test the connection" },
+
+  "settingsConnecting": "Conectando...",
+  "@settingsConnecting": { "description": "Status text shown while testing the connection" },
+
+  "settingsConnected": "Conexión exitosa",
+  "@settingsConnected": { "description": "Status text shown when the connection test succeeds" },
+
+  "settingsUnknownError": "Error desconocido",
+  "@settingsUnknownError": { "description": "Fallback error message when no error detail is available" }
+}
