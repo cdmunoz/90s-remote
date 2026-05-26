@@ -1,0 +1,97 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../core/use_case.dart';
+import '../domain/models/sherwood_input.dart';
+import '../domain/models/sherwood_surround_mode.dart';
+import '../domain/use_cases/mute_toggle_use_case.dart';
+import '../domain/use_cases/set_input_use_case.dart';
+import '../domain/use_cases/set_surround_mode_use_case.dart';
+import '../domain/use_cases/volume_down_use_case.dart';
+import '../domain/use_cases/volume_up_use_case.dart';
+
+enum CommandState { idle, sending, success, error }
+
+class SherwoodViewModel extends ChangeNotifier {
+  SherwoodViewModel({
+    required VolumeUpUseCase volumeUp,
+    required VolumeDownUseCase volumeDown,
+    required MuteToggleUseCase muteToggle,
+    required SetInputUseCase setInput,
+    required SetSurroundModeUseCase setSurroundMode,
+  })  : _volumeUp = volumeUp,
+        _volumeDown = volumeDown,
+        _muteToggle = muteToggle,
+        _setInput = setInput,
+        _setSurroundMode = setSurroundMode;
+
+  final VolumeUpUseCase _volumeUp;
+  final VolumeDownUseCase _volumeDown;
+  final MuteToggleUseCase _muteToggle;
+  final SetInputUseCase _setInput;
+  final SetSurroundModeUseCase _setSurroundMode;
+
+  CommandState _state = CommandState.idle;
+  String? _errorMessage;
+  SherwoodInput? _currentInput;
+  SherwoodSurroundMode? _currentMode;
+
+  CommandState get state => _state;
+  String? get errorMessage => _errorMessage;
+  SherwoodInput? get currentInput => _currentInput;
+  SherwoodSurroundMode? get currentMode => _currentMode;
+  bool get isBusy => _state == CommandState.sending;
+
+  Future<void> onVolumeUp() => _run(() => _volumeUp.execute(NoParams.instance));
+  Future<void> onVolumeDown() =>
+      _run(() => _volumeDown.execute(NoParams.instance));
+  Future<void> onMuteToggle() =>
+      _run(() => _muteToggle.execute(NoParams.instance));
+
+  Future<void> onSetInput(SherwoodInput input) async {
+    final result = await _runWithResult(() => _setInput.execute(input));
+    if (result) _currentInput = input;
+  }
+
+  Future<void> onSetSurroundMode(SherwoodSurroundMode mode) async {
+    final result = await _runWithResult(() => _setSurroundMode.execute(mode));
+    if (result) _currentMode = mode;
+  }
+
+  // ── Internal helpers ──────────────────────────────────────────────────────
+
+  Future<void> _run(Future<dynamic> Function() action) async {
+    await _runWithResult(action);
+  }
+
+  /// Executes an action, updates state, and returns true if it succeeded.
+  Future<bool> _runWithResult(Future<dynamic> Function() action) async {
+    _setState(CommandState.sending);
+    final result = await action();
+    return result.when(
+      success: (_) {
+        _setState(CommandState.success);
+        _scheduleIdleReset();
+        return true;
+      },
+      failure: (msg) {
+        _errorMessage = msg;
+        _setState(CommandState.error);
+        _scheduleIdleReset();
+        return false;
+      },
+    );
+  }
+
+  void _setState(CommandState s) {
+    _state = s;
+    notifyListeners();
+  }
+
+  void _scheduleIdleReset() {
+    Future.delayed(const Duration(seconds: 2), () {
+      _state = CommandState.idle;
+      _errorMessage = null;
+      notifyListeners();
+    });
+  }
+}
