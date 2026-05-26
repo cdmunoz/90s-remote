@@ -1,7 +1,45 @@
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  exclude:
+    # intl_utils generated code — not hand-edited.
+    - lib/generated/**
+  language:
+    # Disallow implicit dynamic — forces explicit types where the compiler would
+    # otherwise silently infer dynamic.
+    strict-inference: true
+    # Reject casts that cannot be verified at compile time.
+    strict-raw-types: true
+  errors:
+    # Treat missing-return as an error, not a warning.
+    missing_return: error
+
 linter:
   rules:
+    # ── Style ─────────────────────────────────────────────────────────────────
+    # Consistent quoting — single throughout the codebase.
+    prefer_single_quotes: true
+
+    # Trailing commas make dart format produce cleaner multi-line diffs.
+    require_trailing_commas: true
+
+    # Dart 2.17+ super-parameter syntax (super.key already used in the project).
+    use_super_parameters: true
+
+    # ── Safety ────────────────────────────────────────────────────────────────
+    # Catch un-awaited futures (common source of subtle bugs in async code).
+    unawaited_futures: true
+
+    # Flag calls where the explicit value equals the parameter's default.
+    avoid_redundant_argument_values: true
+
+    # No print() in production — use a logger if needed.
     avoid_print: true
+
+    # ── Correctness ───────────────────────────────────────────────────────────
+    # Enforce const where possible — reduces rebuild cost.
     prefer_const_constructors: true
+    prefer_const_declarations: true
+
+    # Keep private fields final whenever they are only assigned once.
     prefer_final_fields: true
