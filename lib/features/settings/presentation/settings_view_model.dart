@@ -1,0 +1,59 @@
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../infrastructure/broadlink/broadlink_client.dart';
+import '../domain/models/device_config.dart';
+
+// Custom name to avoid collision with Flutter's built-in ConnectionState.
+enum BroadlinkConnectionState { idle, testing, connected, error }
+
+class SettingsViewModel extends ChangeNotifier {
+  SettingsViewModel(this._prefs) {
+    _load();
+  }
+
+  final SharedPreferences _prefs;
+  static const _keyIp = 'broadlink_ip';
+
+  DeviceConfig _config = const DeviceConfig(broadlinkIp: DeviceConfig.defaultIp);
+  BroadlinkConnectionState _connectionState = BroadlinkConnectionState.idle;
+  String? _errorMessage;
+
+  DeviceConfig get config => _config;
+  BroadlinkConnectionState get connectionState => _connectionState;
+  String? get errorMessage => _errorMessage;
+  bool get isTesting => _connectionState == BroadlinkConnectionState.testing;
+
+  void _load() {
+    final ip = _prefs.getString(_keyIp);
+    if (ip != null && ip.isNotEmpty) {
+      _config = DeviceConfig(broadlinkIp: ip);
+    }
+  }
+
+  Future<void> saveIp(String ip) async {
+    await _prefs.setString(_keyIp, ip);
+    _config = _config.copyWith(broadlinkIp: ip);
+    notifyListeners();
+  }
+
+  Future<void> testConnection() async {
+    _connectionState = BroadlinkConnectionState.testing;
+    _errorMessage = null;
+    notifyListeners();
+
+    final client = BroadlinkClient(host: _config.broadlinkIp);
+    final result = await client.authenticate();
+
+    result.when(
+      success: (_) {
+        _connectionState = BroadlinkConnectionState.connected;
+      },
+      failure: (msg) {
+        _connectionState = BroadlinkConnectionState.error;
+        _errorMessage = msg;
+      },
+    );
+    notifyListeners();
+  }
+}
