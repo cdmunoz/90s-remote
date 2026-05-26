@@ -23,47 +23,35 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "appTitle": MessageLookupByLibrary.simpleMessage("Classic Remote 90s"),
-        "homeSherwoodSubtitle": MessageLookupByLibrary.simpleMessage(
-            "AV Receiver · Volumen e inputs"),
-        "homeSherwoodTitle":
-            MessageLookupByLibrary.simpleMessage("Sherwood RD-6105"),
-        "homeSonySubtitle": MessageLookupByLibrary.simpleMessage(
-            "CD Player · Transport y navegación"),
+        "homeSherwoodSubtitle":
+            MessageLookupByLibrary.simpleMessage("AV Receiver · Volumen e inputs"),
+        "homeSherwoodTitle": MessageLookupByLibrary.simpleMessage("Sherwood RD-6105"),
+        "homeSonySubtitle":
+            MessageLookupByLibrary.simpleMessage("CD Player · Transport y navegación"),
         "homeSonyTitle": MessageLookupByLibrary.simpleMessage("Sony CDP-M202"),
         "settingsBroadlinkDesc": MessageLookupByLibrary.simpleMessage(
             "Ingresa la IP del dispositivo en tu red WiFi local. Puedes encontrarla en la app Broadlink o en tu router."),
-        "settingsBroadlinkSectionTitle":
-            MessageLookupByLibrary.simpleMessage("Broadlink RM4 Mini"),
-        "settingsConnected":
-            MessageLookupByLibrary.simpleMessage("Conexión exitosa"),
-        "settingsConnecting":
-            MessageLookupByLibrary.simpleMessage("Conectando..."),
+        "settingsBroadlinkSectionTitle": MessageLookupByLibrary.simpleMessage("Broadlink RM4 Mini"),
+        "settingsConnected": MessageLookupByLibrary.simpleMessage("Conexión exitosa"),
+        "settingsConnecting": MessageLookupByLibrary.simpleMessage("Conectando..."),
         "settingsIpLabel": MessageLookupByLibrary.simpleMessage("Dirección IP"),
-        "settingsSaveAndTest":
-            MessageLookupByLibrary.simpleMessage("Guardar y probar conexión"),
-        "settingsScreenTitle":
-            MessageLookupByLibrary.simpleMessage("Configuración"),
-        "settingsUnknownError":
-            MessageLookupByLibrary.simpleMessage("Error desconocido"),
+        "settingsSaveAndTest": MessageLookupByLibrary.simpleMessage("Guardar y probar conexión"),
+        "settingsScreenTitle": MessageLookupByLibrary.simpleMessage("Configuración"),
+        "settingsUnknownError": MessageLookupByLibrary.simpleMessage("Error desconocido"),
         "sherwoodMute": MessageLookupByLibrary.simpleMessage("Mute"),
         "sherwoodPower": MessageLookupByLibrary.simpleMessage("Power"),
-        "sherwoodScreenTitle":
-            MessageLookupByLibrary.simpleMessage("Sherwood RD-6105"),
+        "sherwoodScreenTitle": MessageLookupByLibrary.simpleMessage("Sherwood RD-6105"),
         "sherwoodSectionInput": MessageLookupByLibrary.simpleMessage("Entrada"),
-        "sherwoodSectionSurround":
-            MessageLookupByLibrary.simpleMessage("Modo Surround"),
-        "sherwoodSectionVolume":
-            MessageLookupByLibrary.simpleMessage("Volumen"),
+        "sherwoodSectionSurround": MessageLookupByLibrary.simpleMessage("Modo Surround"),
+        "sherwoodSectionVolume": MessageLookupByLibrary.simpleMessage("Volumen"),
         "sherwoodVolDown": MessageLookupByLibrary.simpleMessage("Vol −"),
         "sherwoodVolUp": MessageLookupByLibrary.simpleMessage("Vol +"),
         "sonyCdpNext": MessageLookupByLibrary.simpleMessage("Siguiente"),
-        "sonyCdpOpenClose":
-            MessageLookupByLibrary.simpleMessage("Open / Close"),
+        "sonyCdpOpenClose": MessageLookupByLibrary.simpleMessage("Open / Close"),
         "sonyCdpPause": MessageLookupByLibrary.simpleMessage("Pausa"),
         "sonyCdpPlay": MessageLookupByLibrary.simpleMessage("Play"),
         "sonyCdpPrev": MessageLookupByLibrary.simpleMessage("Anterior"),
-        "sonyCdpScreenTitle":
-            MessageLookupByLibrary.simpleMessage("Sony CDP-M202"),
+        "sonyCdpScreenTitle": MessageLookupByLibrary.simpleMessage("Sony CDP-M202"),
         "sonyCdpStop": MessageLookupByLibrary.simpleMessage("Stop")
       };
 }

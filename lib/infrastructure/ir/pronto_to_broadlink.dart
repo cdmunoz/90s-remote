@@ -25,11 +25,8 @@ abstract final class ProntoToBroadlink {
   /// The payload includes the [0x02, 0x00, 0x00, 0x00] prefix required
   /// by the Broadlink protocol before the IR data.
   static Uint8List convert(String prontoHex) {
-    final words = prontoHex
-        .trim()
-        .split(RegExp(r'\s+'))
-        .map((s) => int.parse(s, radix: 16))
-        .toList();
+    final words =
+        prontoHex.trim().split(RegExp(r'\s+')).map((s) => int.parse(s, radix: 16)).toList();
 
     assert(words[0] == 0x0000, 'Only raw Pronto codes are supported (0x0000)');
 

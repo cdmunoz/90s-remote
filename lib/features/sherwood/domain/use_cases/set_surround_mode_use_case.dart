@@ -8,6 +8,5 @@ class SetSurroundModeUseCase implements UseCase<SherwoodSurroundMode, void> {
   final SherwoodRepository _repository;
 
   @override
-  Future<VoidResult> execute(SherwoodSurroundMode params) =>
-      _repository.setSurroundMode(params);
+  Future<VoidResult> execute(SherwoodSurroundMode params) => _repository.setSurroundMode(params);
 }

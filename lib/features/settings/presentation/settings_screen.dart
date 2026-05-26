@@ -105,8 +105,7 @@ class _ConnectionStatus extends StatelessWidget {
           children: [
             const Icon(Icons.check_circle, color: Colors.green),
             const SizedBox(width: 8),
-            Text(s.settingsConnected,
-                style: const TextStyle(color: Colors.green)),
+            Text(s.settingsConnected, style: const TextStyle(color: Colors.green)),
           ],
         ),
       BroadlinkConnectionState.error => Row(

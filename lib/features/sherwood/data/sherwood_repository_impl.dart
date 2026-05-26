@@ -35,8 +35,7 @@ class SherwoodRepositoryImpl implements SherwoodRepository {
       };
 
   @override
-  Future<VoidResult> setSurroundMode(SherwoodSurroundMode mode) =>
-      switch (mode) {
+  Future<VoidResult> setSurroundMode(SherwoodSurroundMode mode) => switch (mode) {
         SherwoodSurroundMode.heavy => _send(SherwoodIrCodes.surroundHeavy),
         SherwoodSurroundMode.soft => _send(SherwoodIrCodes.surroundSoft),
         SherwoodSurroundMode.vocal => _send(SherwoodIrCodes.surroundVocal),
