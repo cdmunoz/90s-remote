@@ -25,17 +25,45 @@ class BroadlinkClient {
 
   /// Default key and IV — identical across all Broadlink devices.
   static final _defaultKey = Uint8List.fromList([
-    0x09, 0x76, 0x28, 0x34, 0x3f, 0xe9, 0x9e, 0x23,
-    0x76, 0x5c, 0x15, 0x13, 0xac, 0xcf, 0x8b, 0x02,
+    0x09,
+    0x76,
+    0x28,
+    0x34,
+    0x3f,
+    0xe9,
+    0x9e,
+    0x23,
+    0x76,
+    0x5c,
+    0x15,
+    0x13,
+    0xac,
+    0xcf,
+    0x8b,
+    0x02,
   ]);
   static final _defaultIv = Uint8List.fromList([
-    0x56, 0x2e, 0x17, 0x99, 0x6d, 0x09, 0x3d, 0x28,
-    0xdd, 0xb3, 0xba, 0x69, 0x5a, 0x2e, 0x6f, 0x58,
+    0x56,
+    0x2e,
+    0x17,
+    0x99,
+    0x6d,
+    0x09,
+    0x3d,
+    0x28,
+    0xdd,
+    0xb3,
+    0xba,
+    0x69,
+    0x5a,
+    0x2e,
+    0x6f,
+    0x58,
   ]);
 
   // ── Session state ────────────────────────────────────────────────────────
   Uint8List _key = _defaultKey;
-  Uint8List _iv = _defaultIv;
+  final Uint8List _iv = _defaultIv;
   Uint8List _id = Uint8List(4);
   Uint8List _mac = Uint8List(6); // populated during auth
   int _count = 0;
@@ -194,7 +222,7 @@ class BroadlinkClient {
       socket.send(fullPacket, address, port);
 
       // Wait for response
-      final completer = Future<Uint8List?>.value(null);
+      final completer = Future<Uint8List?>.value();
       await for (final event in socket.timeout(_timeout)) {
         if (event == RawSocketEvent.read) {
           final datagram = socket.receive();
