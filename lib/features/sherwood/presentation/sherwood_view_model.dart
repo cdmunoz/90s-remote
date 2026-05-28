@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter/foundation.dart';
 
 import '../../../core/result.dart';
@@ -38,14 +40,22 @@ class SherwoodViewModel extends ChangeNotifier {
   SherwoodSurroundMode? _currentMode;
 
   CommandState get state => _state;
+
   String? get errorMessage => _errorMessage;
+
   SherwoodInput? get currentInput => _currentInput;
+
   SherwoodSurroundMode? get currentMode => _currentMode;
+
   bool get isBusy => _state == CommandState.sending;
 
   Future<void> onVolumeUp() => _run(() => _volumeUp.execute(NoParams.instance));
-  Future<void> onVolumeDown() => _run(() => _volumeDown.execute(NoParams.instance));
-  Future<void> onMuteToggle() => _run(() => _muteToggle.execute(NoParams.instance));
+
+  Future<void> onVolumeDown() =>
+      _run(() => _volumeDown.execute(NoParams.instance));
+
+  Future<void> onMuteToggle() =>
+      _run(() => _muteToggle.execute(NoParams.instance));
 
   Future<void> onSetInput(SherwoodInput input) async {
     final result = await _runWithResult(() => _setInput.execute(input));
@@ -69,6 +79,11 @@ class SherwoodViewModel extends ChangeNotifier {
     final result = await action();
     if (result is Failure) {
       _errorMessage = localizeFailure(result);
+      // TODO(debug): remove once Sherwood CD path is verified.
+      developer.log(
+        'Failure code=${result.code} detail=${result.detail} message="${result.message}"',
+        name: 'sherwood',
+      );
       _setState(CommandState.error);
       _scheduleIdleReset();
       return false;
@@ -84,7 +99,11 @@ class SherwoodViewModel extends ChangeNotifier {
   }
 
   void _scheduleIdleReset() {
-    Future.delayed(const Duration(seconds: 2), () {
+    // Longer delay on error so the user can actually read the banner.
+    final delay = _state == CommandState.error
+        ? const Duration(seconds: 6)
+        : const Duration(seconds: 2);
+    Future.delayed(delay, () {
       _state = CommandState.idle;
       _errorMessage = null;
       notifyListeners();
