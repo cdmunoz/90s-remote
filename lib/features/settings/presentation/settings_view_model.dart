@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/result.dart';
 import '../../../infrastructure/broadlink/broadlink_client.dart';
+import '../../../infrastructure/broadlink/broadlink_error.dart';
 import '../domain/models/device_config.dart';
 
 // Custom name to avoid collision with Flutter's built-in ConnectionState.
@@ -45,15 +47,12 @@ class SettingsViewModel extends ChangeNotifier {
     final client = BroadlinkClient(host: _config.broadlinkIp);
     final result = await client.authenticate();
 
-    result.when(
-      success: (_) {
-        _connectionState = BroadlinkConnectionState.connected;
-      },
-      failure: (msg) {
-        _connectionState = BroadlinkConnectionState.error;
-        _errorMessage = msg;
-      },
-    );
+    if (result is Failure) {
+      _connectionState = BroadlinkConnectionState.error;
+      _errorMessage = localizeFailure(result);
+    } else {
+      _connectionState = BroadlinkConnectionState.connected;
+    }
     notifyListeners();
   }
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/result.dart';
 import '../../../core/use_case.dart';
+import '../../../infrastructure/broadlink/broadlink_error.dart';
 import '../domain/models/sherwood_input.dart';
 import '../domain/models/sherwood_surround_mode.dart';
 import '../domain/use_cases/mute_toggle_use_case.dart';
@@ -65,19 +67,15 @@ class SherwoodViewModel extends ChangeNotifier {
   Future<bool> _runWithResult(Future<dynamic> Function() action) async {
     _setState(CommandState.sending);
     final result = await action();
-    return result.when(
-      success: (_) {
-        _setState(CommandState.success);
-        _scheduleIdleReset();
-        return true;
-      },
-      failure: (String msg) {
-        _errorMessage = msg;
-        _setState(CommandState.error);
-        _scheduleIdleReset();
-        return false;
-      },
-    );
+    if (result is Failure) {
+      _errorMessage = localizeFailure(result);
+      _setState(CommandState.error);
+      _scheduleIdleReset();
+      return false;
+    }
+    _setState(CommandState.success);
+    _scheduleIdleReset();
+    return true;
   }
 
   void _setState(CommandState s) {

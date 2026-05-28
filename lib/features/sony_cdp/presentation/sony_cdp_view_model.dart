@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/result.dart';
 import '../../../core/use_case.dart';
+import '../../../infrastructure/broadlink/broadlink_error.dart';
 import '../domain/use_cases/next_track_use_case.dart';
 import '../domain/use_cases/open_close_use_case.dart';
 import '../domain/use_cases/pause_use_case.dart';
@@ -49,17 +51,13 @@ class SonyCdpViewModel extends ChangeNotifier {
   Future<void> _run(Future<dynamic> Function() action) async {
     _setState(CommandState.sending);
     final result = await action();
-    result.when(
-      success: (_) {
-        _setState(CommandState.success);
-        _scheduleIdleReset();
-      },
-      failure: (String msg) {
-        _errorMessage = msg;
-        _setState(CommandState.error);
-        _scheduleIdleReset();
-      },
-    );
+    if (result is Failure) {
+      _errorMessage = localizeFailure(result);
+      _setState(CommandState.error);
+    } else {
+      _setState(CommandState.success);
+    }
+    _scheduleIdleReset();
   }
 
   void _setState(CommandState s) {
