@@ -20,10 +20,12 @@ abstract final class ProntoToBroadlink {
   /// Broadlink time unit in microseconds: 1/32768 s ≈ 30.5176 µs.
   static const _broadlinkUnitUs = 1e6 / 32768;
 
-  /// Returns the complete payload ready to send via send_packet(0x6a).
+  /// Returns the IR data ready to be wrapped by [BroadlinkClient.sendIr].
   ///
-  /// The payload includes the [0x02, 0x00, 0x00, 0x00] prefix required
-  /// by the Broadlink protocol before the IR data.
+  /// Output layout: `[0x26, repeat=0, len_lo, len_hi, ...duration_bytes]`.
+  /// The 4-byte device-specific prefix is NOT added here — it depends on the
+  /// device family (RM Pro/Mini classic vs RM4 family) and is prepended by
+  /// the Broadlink client when sending.
   static Uint8List convert(String prontoHex) {
     final words =
         prontoHex.trim().split(RegExp(r'\s+')).map((s) => int.parse(s, radix: 16)).toList();
@@ -66,23 +68,16 @@ abstract final class ProntoToBroadlink {
 
     final irDataLen = blBytes.length;
 
-    // Final payload: prefix + IR header + IR data
-    final payload = Uint8List(4 + 4 + irDataLen);
-    // Broadlink send_data required prefix
-    payload[0] = 0x02;
-    payload[1] = 0x00;
-    payload[2] = 0x00;
-    payload[3] = 0x00;
-    // IR header
-    payload[4] = 0x26; // IR type
-    payload[5] = 0x00; // repeat = 0
-    payload[6] = irDataLen & 0xFF;
-    payload[7] = (irDataLen >> 8) & 0xFF;
-    // IR data
+    // IR block: [0x26, repeat=0, len_lo, len_hi, ...IR bytes]
+    final irBlock = Uint8List(4 + irDataLen);
+    irBlock[0] = 0x26;
+    irBlock[1] = 0x00;
+    irBlock[2] = irDataLen & 0xFF;
+    irBlock[3] = (irDataLen >> 8) & 0xFF;
     for (var i = 0; i < irDataLen; i++) {
-      payload[8 + i] = blBytes[i];
+      irBlock[4 + i] = blBytes[i];
     }
 
-    return payload;
+    return irBlock;
   }
 }
