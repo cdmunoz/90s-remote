@@ -18,8 +18,10 @@ class S {
   static S? _current;
 
   static S get current {
-    assert(_current != null,
-        'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.');
+    assert(
+      _current != null,
+      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
+    );
     return _current!;
   }
 
@@ -39,8 +41,10 @@ class S {
 
   static S of(BuildContext context) {
     final instance = S.maybeOf(context);
-    assert(instance != null,
-        'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?');
+    assert(
+      instance != null,
+      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
+    );
     return instance!;
   }
 
@@ -324,6 +328,108 @@ class S {
       'Error desconocido',
       name: 'settingsUnknownError',
       desc: 'Fallback error message when no error detail is available',
+      args: [],
+    );
+  }
+
+  /// `Autenticación: el dispositivo no respondió. Verifica la IP y que esté en la misma red WiFi.`
+  String get broadlinkAuthNoResponse {
+    return Intl.message(
+      'Autenticación: el dispositivo no respondió. Verifica la IP y que esté en la misma red WiFi.',
+      name: 'broadlinkAuthNoResponse',
+      desc: 'Broadlink auth error — no UDP response from the device',
+      args: [],
+    );
+  }
+
+  /// `Autenticación: el dispositivo rechazó el enlace. Desactiva el bloqueo (Lock device) en la app Broadlink.`
+  String get broadlinkAuthDeviceLocked {
+    return Intl.message(
+      'Autenticación: el dispositivo rechazó el enlace. Desactiva el bloqueo (Lock device) en la app Broadlink.',
+      name: 'broadlinkAuthDeviceLocked',
+      desc:
+          'Broadlink auth error — device rejected the handshake, usually because local lock is enabled in the Broadlink app',
+      args: [],
+    );
+  }
+
+  /// `Autenticación: respuesta sin payload. Habilita el control local/LAN en la app Broadlink.`
+  String get broadlinkAuthNoPayload {
+    return Intl.message(
+      'Autenticación: respuesta sin payload. Habilita el control local/LAN en la app Broadlink.',
+      name: 'broadlinkAuthNoPayload',
+      desc: 'Broadlink auth error — device responded with header only, no encrypted payload',
+      args: [],
+    );
+  }
+
+  /// `Autenticación: payload demasiado corto. El firmware del dispositivo podría no estar soportado.`
+  String get broadlinkAuthPayloadTooShort {
+    return Intl.message(
+      'Autenticación: payload demasiado corto. El firmware del dispositivo podría no estar soportado.',
+      name: 'broadlinkAuthPayloadTooShort',
+      desc:
+          'Broadlink auth error — decrypted payload is shorter than expected, suggests unsupported firmware',
+      args: [],
+    );
+  }
+
+  /// `Autenticación: error de red.`
+  String get broadlinkAuthNetwork {
+    return Intl.message(
+      'Autenticación: error de red.',
+      name: 'broadlinkAuthNetwork',
+      desc: 'Broadlink auth error — socket exception',
+      args: [],
+    );
+  }
+
+  /// `Autenticación: error inesperado.`
+  String get broadlinkAuthUnexpected {
+    return Intl.message(
+      'Autenticación: error inesperado.',
+      name: 'broadlinkAuthUnexpected',
+      desc: 'Broadlink auth error — uncaught exception',
+      args: [],
+    );
+  }
+
+  /// `Envío IR: el dispositivo no respondió.`
+  String get broadlinkSendNoResponse {
+    return Intl.message(
+      'Envío IR: el dispositivo no respondió.',
+      name: 'broadlinkSendNoResponse',
+      desc: 'Broadlink IR send error — no response from device',
+      args: [],
+    );
+  }
+
+  /// `Envío IR: el dispositivo devolvió un error.`
+  String get broadlinkSendDeviceError {
+    return Intl.message(
+      'Envío IR: el dispositivo devolvió un error.',
+      name: 'broadlinkSendDeviceError',
+      desc: 'Broadlink IR send error — device returned a non-zero error code',
+      args: [],
+    );
+  }
+
+  /// `Envío IR: error de red.`
+  String get broadlinkSendNetwork {
+    return Intl.message(
+      'Envío IR: error de red.',
+      name: 'broadlinkSendNetwork',
+      desc: 'Broadlink IR send error — socket exception',
+      args: [],
+    );
+  }
+
+  /// `Envío IR: error inesperado.`
+  String get broadlinkSendUnexpected {
+    return Intl.message(
+      'Envío IR: error inesperado.',
+      name: 'broadlinkSendUnexpected',
+      desc: 'Broadlink IR send error — uncaught exception',
       args: [],
     );
   }

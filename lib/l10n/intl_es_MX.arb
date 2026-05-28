@@ -83,5 +83,35 @@
   "@settingsConnected": { "description": "Status text shown when the connection test succeeds" },
 
   "settingsUnknownError": "Error desconocido",
-  "@settingsUnknownError": { "description": "Fallback error message when no error detail is available" }
+  "@settingsUnknownError": { "description": "Fallback error message when no error detail is available" },
+
+  "broadlinkAuthNoResponse": "Autenticación: el dispositivo no respondió. Verifica la IP y que esté en la misma red WiFi.",
+  "@broadlinkAuthNoResponse": { "description": "Broadlink auth error — no UDP response from the device" },
+
+  "broadlinkAuthDeviceLocked": "Autenticación: el dispositivo rechazó el enlace. Desactiva el bloqueo (Lock device) en la app Broadlink.",
+  "@broadlinkAuthDeviceLocked": { "description": "Broadlink auth error — device rejected the handshake, usually because local lock is enabled in the Broadlink app" },
+
+  "broadlinkAuthNoPayload": "Autenticación: respuesta sin payload. Habilita el control local/LAN en la app Broadlink.",
+  "@broadlinkAuthNoPayload": { "description": "Broadlink auth error — device responded with header only, no encrypted payload" },
+
+  "broadlinkAuthPayloadTooShort": "Autenticación: payload demasiado corto. El firmware del dispositivo podría no estar soportado.",
+  "@broadlinkAuthPayloadTooShort": { "description": "Broadlink auth error — decrypted payload is shorter than expected, suggests unsupported firmware" },
+
+  "broadlinkAuthNetwork": "Autenticación: error de red.",
+  "@broadlinkAuthNetwork": { "description": "Broadlink auth error — socket exception" },
+
+  "broadlinkAuthUnexpected": "Autenticación: error inesperado.",
+  "@broadlinkAuthUnexpected": { "description": "Broadlink auth error — uncaught exception" },
+
+  "broadlinkSendNoResponse": "Envío IR: el dispositivo no respondió.",
+  "@broadlinkSendNoResponse": { "description": "Broadlink IR send error — no response from device" },
+
+  "broadlinkSendDeviceError": "Envío IR: el dispositivo devolvió un error.",
+  "@broadlinkSendDeviceError": { "description": "Broadlink IR send error — device returned a non-zero error code" },
+
+  "broadlinkSendNetwork": "Envío IR: error de red.",
+  "@broadlinkSendNetwork": { "description": "Broadlink IR send error — socket exception" },
+
+  "broadlinkSendUnexpected": "Envío IR: error inesperado.",
+  "@broadlinkSendUnexpected": { "description": "Broadlink IR send error — uncaught exception" }
 }

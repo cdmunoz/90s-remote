@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:encrypt/encrypt.dart';
 
 import '../../core/result.dart';
+import 'broadlink_error.dart';
 
 /// Broadlink RM4 Mini client — implements the proprietary binary UDP protocol.
 ///
@@ -94,12 +95,35 @@ class BroadlinkClient {
 
       final response = await _sendPacket(0x65, payload);
       if (response == null) {
-        return const Failure('Auth: no response from device');
+        return const Failure<void>.coded(BroadlinkError.authNoResponse);
+      }
+
+      // Check the error code in the response header (bytes 0x22–0x23).
+      // A non-zero code usually means the device is locked for local control.
+      final errorCode = response.length >= 0x24 ? response[0x22] | (response[0x23] << 8) : -1;
+      if (errorCode != 0) {
+        return Failure<void>.coded(
+          BroadlinkError.authDeviceLocked,
+          detail: '0x${errorCode.toRadixString(16)}',
+        );
+      }
+
+      // The encrypted payload starts at byte 0x38.
+      // An empty payload means the firmware returned a header-only response.
+      if (response.length <= 0x38) {
+        return const Failure<void>.coded(BroadlinkError.authNoPayload);
       }
 
       // Extract and decrypt the response payload (bytes from 0x38 onward)
       final encryptedPayload = response.sublist(0x38);
       final decrypted = _decrypt(encryptedPayload, _defaultKey, _defaultIv);
+
+      if (decrypted.length < 0x14) {
+        return Failure<void>.coded(
+          BroadlinkError.authPayloadTooShort,
+          detail: '${decrypted.length}',
+        );
+      }
 
       // New session keys (bytes 0x04–0x13 of decrypted payload)
       _key = Uint8List.fromList(decrypted.sublist(0x04, 0x14));
@@ -113,9 +137,9 @@ class BroadlinkClient {
       _authenticated = true;
       return voidSuccess;
     } on SocketException catch (e) {
-      return Failure('Auth: network error — ${e.message}');
+      return Failure<void>.coded(BroadlinkError.authNetwork, detail: e.message);
     } catch (e) {
-      return Failure('Auth: unexpected error — $e');
+      return Failure<void>.coded(BroadlinkError.authUnexpected, detail: '$e');
     }
   }
 
@@ -134,19 +158,22 @@ class BroadlinkClient {
     try {
       final response = await _sendPacket(0x6a, irPayload);
       if (response == null) {
-        return const Failure('sendIr: no response from device');
+        return const Failure<void>.coded(BroadlinkError.sendNoResponse);
       }
       // Check error code in response (bytes 0x22–0x23)
       final errorCode = response[0x22] | (response[0x23] << 8);
       if (errorCode != 0) {
         _authenticated = false; // force re-auth on next attempt
-        return Failure('sendIr: device returned error 0x${errorCode.toRadixString(16)}');
+        return Failure<void>.coded(
+          BroadlinkError.sendDeviceError,
+          detail: '0x${errorCode.toRadixString(16)}',
+        );
       }
       return voidSuccess;
     } on SocketException catch (e) {
-      return Failure('sendIr: network error — ${e.message}');
+      return Failure<void>.coded(BroadlinkError.sendNetwork, detail: e.message);
     } catch (e) {
-      return Failure('sendIr: unexpected error — $e');
+      return Failure<void>.coded(BroadlinkError.sendUnexpected, detail: '$e');
     }
   }
 

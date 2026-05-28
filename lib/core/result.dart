@@ -28,8 +28,25 @@ final class Success<T> extends Result<T> {
 }
 
 final class Failure<T> extends Result<T> {
-  final String message;
-  const Failure(this.message);
+  final String? _message;
+
+  /// Optional semantic error code. Presentation layer resolves it to a
+  /// localized string. `null` for ad-hoc failures created via [Failure].
+  final Object? code;
+
+  /// Optional extra detail (network error text, hex error code, etc).
+  final String? detail;
+
+  const Failure(String message)
+      : _message = message,
+        code = null,
+        detail = null;
+
+  const Failure.coded(this.code, {this.detail}) : _message = null;
+
+  /// Human-fallback message. Falls back to the code name when only a code
+  /// was supplied so logs / tests remain informative.
+  String get message => _message ?? code.toString();
 
   @override
   String toString() => 'Failure($message)';

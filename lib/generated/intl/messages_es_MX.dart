@@ -23,26 +23,75 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "appTitle": MessageLookupByLibrary.simpleMessage("Classic Remote 90s"),
-        "homeSherwoodSubtitle":
-            MessageLookupByLibrary.simpleMessage("AV Receiver · Volumen e inputs"),
-        "homeSherwoodTitle": MessageLookupByLibrary.simpleMessage("Sherwood RD-6105"),
-        "homeSonySubtitle":
-            MessageLookupByLibrary.simpleMessage("CD Player · Transport y navegación"),
+        "broadlinkAuthDeviceLocked": MessageLookupByLibrary.simpleMessage(
+          "Autenticación: el dispositivo rechazó el enlace. Desactiva el bloqueo (Lock device) en la app Broadlink.",
+        ),
+        "broadlinkAuthNetwork": MessageLookupByLibrary.simpleMessage(
+          "Autenticación: error de red.",
+        ),
+        "broadlinkAuthNoPayload": MessageLookupByLibrary.simpleMessage(
+          "Autenticación: respuesta sin payload. Habilita el control local/LAN en la app Broadlink.",
+        ),
+        "broadlinkAuthNoResponse": MessageLookupByLibrary.simpleMessage(
+          "Autenticación: el dispositivo no respondió. Verifica la IP y que esté en la misma red WiFi.",
+        ),
+        "broadlinkAuthPayloadTooShort": MessageLookupByLibrary.simpleMessage(
+          "Autenticación: payload demasiado corto. El firmware del dispositivo podría no estar soportado.",
+        ),
+        "broadlinkAuthUnexpected": MessageLookupByLibrary.simpleMessage(
+          "Autenticación: error inesperado.",
+        ),
+        "broadlinkSendDeviceError": MessageLookupByLibrary.simpleMessage(
+          "Envío IR: el dispositivo devolvió un error.",
+        ),
+        "broadlinkSendNetwork": MessageLookupByLibrary.simpleMessage(
+          "Envío IR: error de red.",
+        ),
+        "broadlinkSendNoResponse": MessageLookupByLibrary.simpleMessage(
+          "Envío IR: el dispositivo no respondió.",
+        ),
+        "broadlinkSendUnexpected": MessageLookupByLibrary.simpleMessage(
+          "Envío IR: error inesperado.",
+        ),
+        "homeSherwoodSubtitle": MessageLookupByLibrary.simpleMessage(
+          "AV Receiver · Volumen e inputs",
+        ),
+        "homeSherwoodTitle": MessageLookupByLibrary.simpleMessage(
+          "Sherwood RD-6105",
+        ),
+        "homeSonySubtitle": MessageLookupByLibrary.simpleMessage(
+          "CD Player · Transport y navegación",
+        ),
         "homeSonyTitle": MessageLookupByLibrary.simpleMessage("Sony CDP-M202"),
         "settingsBroadlinkDesc": MessageLookupByLibrary.simpleMessage(
-            "Ingresa la IP del dispositivo en tu red WiFi local. Puedes encontrarla en la app Broadlink o en tu router."),
-        "settingsBroadlinkSectionTitle": MessageLookupByLibrary.simpleMessage("Broadlink RM4 Mini"),
-        "settingsConnected": MessageLookupByLibrary.simpleMessage("Conexión exitosa"),
+          "Ingresa la IP del dispositivo en tu red WiFi local. Puedes encontrarla en la app Broadlink o en tu router.",
+        ),
+        "settingsBroadlinkSectionTitle": MessageLookupByLibrary.simpleMessage(
+          "Broadlink RM4 Mini",
+        ),
+        "settingsConnected": MessageLookupByLibrary.simpleMessage(
+          "Conexión exitosa",
+        ),
         "settingsConnecting": MessageLookupByLibrary.simpleMessage("Conectando..."),
         "settingsIpLabel": MessageLookupByLibrary.simpleMessage("Dirección IP"),
-        "settingsSaveAndTest": MessageLookupByLibrary.simpleMessage("Guardar y probar conexión"),
-        "settingsScreenTitle": MessageLookupByLibrary.simpleMessage("Configuración"),
-        "settingsUnknownError": MessageLookupByLibrary.simpleMessage("Error desconocido"),
+        "settingsSaveAndTest": MessageLookupByLibrary.simpleMessage(
+          "Guardar y probar conexión",
+        ),
+        "settingsScreenTitle": MessageLookupByLibrary.simpleMessage(
+          "Configuración",
+        ),
+        "settingsUnknownError": MessageLookupByLibrary.simpleMessage(
+          "Error desconocido",
+        ),
         "sherwoodMute": MessageLookupByLibrary.simpleMessage("Mute"),
         "sherwoodPower": MessageLookupByLibrary.simpleMessage("Power"),
-        "sherwoodScreenTitle": MessageLookupByLibrary.simpleMessage("Sherwood RD-6105"),
+        "sherwoodScreenTitle": MessageLookupByLibrary.simpleMessage(
+          "Sherwood RD-6105",
+        ),
         "sherwoodSectionInput": MessageLookupByLibrary.simpleMessage("Entrada"),
-        "sherwoodSectionSurround": MessageLookupByLibrary.simpleMessage("Modo Surround"),
+        "sherwoodSectionSurround": MessageLookupByLibrary.simpleMessage(
+          "Modo Surround",
+        ),
         "sherwoodSectionVolume": MessageLookupByLibrary.simpleMessage("Volumen"),
         "sherwoodVolDown": MessageLookupByLibrary.simpleMessage("Vol −"),
         "sherwoodVolUp": MessageLookupByLibrary.simpleMessage("Vol +"),
@@ -52,6 +101,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "sonyCdpPlay": MessageLookupByLibrary.simpleMessage("Play"),
         "sonyCdpPrev": MessageLookupByLibrary.simpleMessage("Anterior"),
         "sonyCdpScreenTitle": MessageLookupByLibrary.simpleMessage("Sony CDP-M202"),
-        "sonyCdpStop": MessageLookupByLibrary.simpleMessage("Stop")
+        "sonyCdpStop": MessageLookupByLibrary.simpleMessage("Stop"),
       };
 }
