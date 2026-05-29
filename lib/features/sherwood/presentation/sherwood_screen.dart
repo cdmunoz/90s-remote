@@ -35,8 +35,7 @@ class SherwoodScreen extends StatelessWidget {
                       icon: Icons.power_settings_new,
                       label: s.sherwoodPower,
                       color: Colors.red.shade700,
-                      onTap: vm.isBusy ? null : () {},
-                      // TODO: add power use case if required
+                      onTap: vm.isBusy ? null : vm.onPower,
                     ),
                   ),
                   const SizedBox(width: 12),

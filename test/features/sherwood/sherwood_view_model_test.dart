@@ -4,6 +4,7 @@ import 'package:remote_control/core/result.dart';
 import 'package:remote_control/features/sherwood/domain/models/sherwood_input.dart';
 import 'package:remote_control/features/sherwood/domain/models/sherwood_surround_mode.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/mute_toggle_use_case.dart';
+import 'package:remote_control/features/sherwood/domain/use_cases/power_use_case.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/set_input_use_case.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/set_surround_mode_use_case.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/volume_down_use_case.dart';
@@ -20,6 +21,7 @@ void main() {
     provideDummy<VoidResult>(voidSuccess);
     repo = MockSherwoodRepository();
     vm = SherwoodViewModel(
+      power: PowerUseCase(repo),
       volumeUp: VolumeUpUseCase(repo),
       volumeDown: VolumeDownUseCase(repo),
       muteToggle: MuteToggleUseCase(repo),

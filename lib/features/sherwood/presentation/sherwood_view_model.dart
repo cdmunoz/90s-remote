@@ -8,6 +8,7 @@ import '../../../infrastructure/broadlink/broadlink_error.dart';
 import '../domain/models/sherwood_input.dart';
 import '../domain/models/sherwood_surround_mode.dart';
 import '../domain/use_cases/mute_toggle_use_case.dart';
+import '../domain/use_cases/power_use_case.dart';
 import '../domain/use_cases/set_input_use_case.dart';
 import '../domain/use_cases/set_surround_mode_use_case.dart';
 import '../domain/use_cases/volume_down_use_case.dart';
@@ -17,17 +18,20 @@ enum CommandState { idle, sending, success, error }
 
 class SherwoodViewModel extends ChangeNotifier {
   SherwoodViewModel({
+    required PowerUseCase power,
     required VolumeUpUseCase volumeUp,
     required VolumeDownUseCase volumeDown,
     required MuteToggleUseCase muteToggle,
     required SetInputUseCase setInput,
     required SetSurroundModeUseCase setSurroundMode,
-  })  : _volumeUp = volumeUp,
+  })  : _power = power,
+        _volumeUp = volumeUp,
         _volumeDown = volumeDown,
         _muteToggle = muteToggle,
         _setInput = setInput,
         _setSurroundMode = setSurroundMode;
 
+  final PowerUseCase _power;
   final VolumeUpUseCase _volumeUp;
   final VolumeDownUseCase _volumeDown;
   final MuteToggleUseCase _muteToggle;
@@ -48,6 +52,8 @@ class SherwoodViewModel extends ChangeNotifier {
   SherwoodSurroundMode? get currentMode => _currentMode;
 
   bool get isBusy => _state == CommandState.sending;
+
+  Future<void> onPower() => _run(() => _power.execute(NoParams.instance));
 
   Future<void> onVolumeUp() => _run(() => _volumeUp.execute(NoParams.instance));
 

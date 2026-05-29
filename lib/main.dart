@@ -7,6 +7,7 @@ import 'features/settings/presentation/settings_screen.dart';
 import 'features/settings/presentation/settings_view_model.dart';
 import 'features/sherwood/data/sherwood_repository_impl.dart';
 import 'features/sherwood/domain/use_cases/mute_toggle_use_case.dart';
+import 'features/sherwood/domain/use_cases/power_use_case.dart';
 import 'features/sherwood/domain/use_cases/set_input_use_case.dart';
 import 'features/sherwood/domain/use_cases/set_surround_mode_use_case.dart';
 import 'features/sherwood/domain/use_cases/volume_down_use_case.dart';
@@ -54,6 +55,7 @@ class RemoteControlApp extends StatelessWidget {
         // Sherwood
         ChangeNotifierProvider(
           create: (_) => SherwoodViewModel(
+            power: PowerUseCase(sherwoodRepo),
             volumeUp: VolumeUpUseCase(sherwoodRepo),
             volumeDown: VolumeDownUseCase(sherwoodRepo),
             muteToggle: MuteToggleUseCase(sherwoodRepo),
