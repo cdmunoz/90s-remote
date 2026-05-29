@@ -23,6 +23,6 @@ analyze:
 	flutter analyze
 
 ## Formats lib/ and test/ with dart format.
-## Enforces 100-char line length for readability on wider screens.
+## Enforces 80-char line length for readability on wider screens.
 format:
-	dart format lib/ test/ --line-length 100
+	dart format lib/ test/ --line-length 80
