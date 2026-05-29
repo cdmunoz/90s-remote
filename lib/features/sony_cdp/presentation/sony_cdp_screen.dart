@@ -161,10 +161,13 @@ class _StatusIcon extends StatelessWidget {
           CommandState.sending => const SizedBox(
               width: 20,
               height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+              child: CircularProgressIndicator(
+                  strokeWidth: 2, color: Colors.white),
             ),
-          CommandState.success => const Icon(Icons.check_circle, color: Colors.greenAccent),
-          CommandState.error => const Icon(Icons.error_outline, color: Colors.redAccent),
+          CommandState.success =>
+            const Icon(Icons.check_circle, color: Colors.greenAccent),
+          CommandState.error =>
+            const Icon(Icons.error_outline, color: Colors.redAccent),
           CommandState.idle => const SizedBox.shrink(),
         },
       );
@@ -186,7 +189,9 @@ class _ErrorBanner extends StatelessWidget {
           children: [
             const Icon(Icons.error_outline, color: Colors.red, size: 18),
             const SizedBox(width: 8),
-            Expanded(child: Text(message, style: const TextStyle(color: Colors.red, fontSize: 13))),
+            Expanded(
+                child: Text(message,
+                    style: const TextStyle(color: Colors.red, fontSize: 13))),
           ],
         ),
       );

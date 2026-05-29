@@ -44,9 +44,12 @@ class SonyCdpViewModel extends ChangeNotifier {
   Future<void> onPlay() => _run(() => _play.execute(NoParams.instance));
   Future<void> onPause() => _run(() => _pause.execute(NoParams.instance));
   Future<void> onStop() => _run(() => _stop.execute(NoParams.instance));
-  Future<void> onOpenClose() => _run(() => _openClose.execute(NoParams.instance));
-  Future<void> onNextTrack() => _run(() => _nextTrack.execute(NoParams.instance));
-  Future<void> onPrevTrack() => _run(() => _prevTrack.execute(NoParams.instance));
+  Future<void> onOpenClose() =>
+      _run(() => _openClose.execute(NoParams.instance));
+  Future<void> onNextTrack() =>
+      _run(() => _nextTrack.execute(NoParams.instance));
+  Future<void> onPrevTrack() =>
+      _run(() => _prevTrack.execute(NoParams.instance));
 
   Future<void> _run(Future<dynamic> Function() action) async {
     _setState(CommandState.sending);

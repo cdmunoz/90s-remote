@@ -17,7 +17,8 @@ class SettingsViewModel extends ChangeNotifier {
   final SharedPreferences _prefs;
   static const _keyIp = 'broadlink_ip';
 
-  DeviceConfig _config = const DeviceConfig(broadlinkIp: DeviceConfig.defaultIp);
+  DeviceConfig _config =
+      const DeviceConfig(broadlinkIp: DeviceConfig.defaultIp);
   BroadlinkConnectionState _connectionState = BroadlinkConnectionState.idle;
   String? _errorMessage;
 

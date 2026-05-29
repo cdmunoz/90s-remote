@@ -27,8 +27,11 @@ abstract final class ProntoToBroadlink {
   /// device family (RM Pro/Mini classic vs RM4 family) and is prepended by
   /// the Broadlink client when sending.
   static Uint8List convert(String prontoHex) {
-    final words =
-        prontoHex.trim().split(RegExp(r'\s+')).map((s) => int.parse(s, radix: 16)).toList();
+    final words = prontoHex
+        .trim()
+        .split(RegExp(r'\s+'))
+        .map((s) => int.parse(s, radix: 16))
+        .toList();
 
     assert(words[0] == 0x0000, 'Only raw Pronto codes are supported (0x0000)');
 

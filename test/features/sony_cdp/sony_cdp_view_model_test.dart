@@ -51,7 +51,8 @@ void main() {
 
       await vm.onPlay();
 
-      expect(states, containsAllInOrder([CommandState.sending, CommandState.success]));
+      expect(states,
+          containsAllInOrder([CommandState.sending, CommandState.success]));
       verify(repo.play()).called(1);
     });
 
@@ -90,7 +91,8 @@ void main() {
     });
 
     test('errors when repo.pause() fails', () async {
-      when(repo.pause()).thenAnswer((_) async => const Failure('network timeout'));
+      when(repo.pause())
+          .thenAnswer((_) async => const Failure('network timeout'));
 
       await vm.onPause();
 
@@ -125,7 +127,8 @@ void main() {
     });
 
     test('shows error when repo.openClose() fails', () async {
-      when(repo.openClose()).thenAnswer((_) async => const Failure('eject failed'));
+      when(repo.openClose())
+          .thenAnswer((_) async => const Failure('eject failed'));
 
       await vm.onOpenClose();
 
@@ -161,7 +164,8 @@ void main() {
   // ─── Notificaciones ───────────────────────────────────────────────────────
 
   group('notifyListeners', () {
-    test('emits at least 2 notifications per command (sending + result)', () async {
+    test('emits at least 2 notifications per command (sending + result)',
+        () async {
       when(repo.play()).thenAnswer((_) async => voidSuccess);
 
       int count = 0;

@@ -40,7 +40,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             children: [
               Text(
                 s.settingsBroadlinkSectionTitle,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               Text(
@@ -75,7 +76,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     : Text(s.settingsSaveAndTest),
               ),
               const SizedBox(height: 20),
-              _ConnectionStatus(state: vm.connectionState, error: vm.errorMessage),
+              _ConnectionStatus(
+                  state: vm.connectionState, error: vm.errorMessage),
             ],
           ),
         ),
@@ -105,7 +107,8 @@ class _ConnectionStatus extends StatelessWidget {
           children: [
             const Icon(Icons.check_circle, color: Colors.green),
             const SizedBox(width: 8),
-            Text(s.settingsConnected, style: const TextStyle(color: Colors.green)),
+            Text(s.settingsConnected,
+                style: const TextStyle(color: Colors.green)),
           ],
         ),
       BroadlinkConnectionState.error => Row(

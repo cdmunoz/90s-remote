@@ -72,7 +72,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingsConnected": MessageLookupByLibrary.simpleMessage(
           "Conexión exitosa",
         ),
-        "settingsConnecting": MessageLookupByLibrary.simpleMessage("Conectando..."),
+        "settingsConnecting":
+            MessageLookupByLibrary.simpleMessage("Conectando..."),
         "settingsIpLabel": MessageLookupByLibrary.simpleMessage("Dirección IP"),
         "settingsSaveAndTest": MessageLookupByLibrary.simpleMessage(
           "Guardar y probar conexión",
@@ -92,15 +93,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "sherwoodSectionSurround": MessageLookupByLibrary.simpleMessage(
           "Modo Surround",
         ),
-        "sherwoodSectionVolume": MessageLookupByLibrary.simpleMessage("Volumen"),
+        "sherwoodSectionVolume":
+            MessageLookupByLibrary.simpleMessage("Volumen"),
         "sherwoodVolDown": MessageLookupByLibrary.simpleMessage("Vol −"),
         "sherwoodVolUp": MessageLookupByLibrary.simpleMessage("Vol +"),
         "sonyCdpNext": MessageLookupByLibrary.simpleMessage("Siguiente"),
-        "sonyCdpOpenClose": MessageLookupByLibrary.simpleMessage("Open / Close"),
+        "sonyCdpOpenClose":
+            MessageLookupByLibrary.simpleMessage("Open / Close"),
         "sonyCdpPause": MessageLookupByLibrary.simpleMessage("Pausa"),
         "sonyCdpPlay": MessageLookupByLibrary.simpleMessage("Play"),
         "sonyCdpPrev": MessageLookupByLibrary.simpleMessage("Anterior"),
-        "sonyCdpScreenTitle": MessageLookupByLibrary.simpleMessage("Sony CDP-M202"),
+        "sonyCdpScreenTitle":
+            MessageLookupByLibrary.simpleMessage("Sony CDP-M202"),
         "sonyCdpStop": MessageLookupByLibrary.simpleMessage("Stop"),
       };
 }

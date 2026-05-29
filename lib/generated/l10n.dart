@@ -28,7 +28,9 @@ class S {
   static const AppLocalizationDelegate delegate = AppLocalizationDelegate();
 
   static Future<S> load(Locale locale) {
-    final name = (locale.countryCode?.isEmpty ?? false) ? locale.languageCode : locale.toString();
+    final name = (locale.countryCode?.isEmpty ?? false)
+        ? locale.languageCode
+        : locale.toString();
     final localeName = Intl.canonicalizedLocale(name);
     return initializeMessages(localeName).then((_) {
       Intl.defaultLocale = localeName;
@@ -358,7 +360,8 @@ class S {
     return Intl.message(
       'Autenticación: respuesta sin payload. Habilita el control local/LAN en la app Broadlink.',
       name: 'broadlinkAuthNoPayload',
-      desc: 'Broadlink auth error — device responded with header only, no encrypted payload',
+      desc:
+          'Broadlink auth error — device responded with header only, no encrypted payload',
       args: [],
     );
   }

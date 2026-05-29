@@ -8,5 +8,6 @@ class SetInputUseCase implements UseCase<SherwoodInput, void> {
   final SherwoodRepository _repository;
 
   @override
-  Future<VoidResult> execute(SherwoodInput params) => _repository.setInput(params);
+  Future<VoidResult> execute(SherwoodInput params) =>
+      _repository.setInput(params);
 }
