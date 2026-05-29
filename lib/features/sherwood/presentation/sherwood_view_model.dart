@@ -6,11 +6,9 @@ import '../../../core/result.dart';
 import '../../../core/use_case.dart';
 import '../../../infrastructure/broadlink/broadlink_error.dart';
 import '../domain/models/sherwood_input.dart';
-import '../domain/models/sherwood_surround_mode.dart';
 import '../domain/use_cases/mute_toggle_use_case.dart';
 import '../domain/use_cases/power_use_case.dart';
 import '../domain/use_cases/set_input_use_case.dart';
-import '../domain/use_cases/set_surround_mode_use_case.dart';
 import '../domain/use_cases/volume_down_use_case.dart';
 import '../domain/use_cases/volume_up_use_case.dart';
 
@@ -23,33 +21,27 @@ class SherwoodViewModel extends ChangeNotifier {
     required VolumeDownUseCase volumeDown,
     required MuteToggleUseCase muteToggle,
     required SetInputUseCase setInput,
-    required SetSurroundModeUseCase setSurroundMode,
   })  : _power = power,
         _volumeUp = volumeUp,
         _volumeDown = volumeDown,
         _muteToggle = muteToggle,
-        _setInput = setInput,
-        _setSurroundMode = setSurroundMode;
+        _setInput = setInput;
 
   final PowerUseCase _power;
   final VolumeUpUseCase _volumeUp;
   final VolumeDownUseCase _volumeDown;
   final MuteToggleUseCase _muteToggle;
   final SetInputUseCase _setInput;
-  final SetSurroundModeUseCase _setSurroundMode;
 
   CommandState _state = CommandState.idle;
   String? _errorMessage;
   SherwoodInput? _currentInput;
-  SherwoodSurroundMode? _currentMode;
 
   CommandState get state => _state;
 
   String? get errorMessage => _errorMessage;
 
   SherwoodInput? get currentInput => _currentInput;
-
-  SherwoodSurroundMode? get currentMode => _currentMode;
 
   bool get isBusy => _state == CommandState.sending;
 
@@ -66,11 +58,6 @@ class SherwoodViewModel extends ChangeNotifier {
   Future<void> onSetInput(SherwoodInput input) async {
     final result = await _runWithResult(() => _setInput.execute(input));
     if (result) _currentInput = input;
-  }
-
-  Future<void> onSetSurroundMode(SherwoodSurroundMode mode) async {
-    final result = await _runWithResult(() => _setSurroundMode.execute(mode));
-    if (result) _currentMode = mode;
   }
 
   // ── Internal helpers ──────────────────────────────────────────────────────

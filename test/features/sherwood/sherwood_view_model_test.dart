@@ -2,11 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:remote_control/core/result.dart';
 import 'package:remote_control/features/sherwood/domain/models/sherwood_input.dart';
-import 'package:remote_control/features/sherwood/domain/models/sherwood_surround_mode.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/mute_toggle_use_case.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/power_use_case.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/set_input_use_case.dart';
-import 'package:remote_control/features/sherwood/domain/use_cases/set_surround_mode_use_case.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/volume_down_use_case.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/volume_up_use_case.dart';
 import 'package:remote_control/features/sherwood/presentation/sherwood_view_model.dart';
@@ -26,7 +24,6 @@ void main() {
       volumeDown: VolumeDownUseCase(repo),
       muteToggle: MuteToggleUseCase(repo),
       setInput: SetInputUseCase(repo),
-      setSurroundMode: SetSurroundModeUseCase(repo),
     );
   });
 
@@ -40,7 +37,6 @@ void main() {
       expect(vm.isBusy, isFalse);
       expect(vm.errorMessage, isNull);
       expect(vm.currentInput, isNull);
-      expect(vm.currentMode, isNull);
     });
   });
 
@@ -55,11 +51,13 @@ void main() {
 
       await vm.onVolumeUp();
 
-      expect(states, containsAllInOrder([CommandState.sending, CommandState.success]));
+      expect(states,
+          containsAllInOrder([CommandState.sending, CommandState.success]));
     });
 
     test('goes sending → error on Failure', () async {
-      when(repo.volumeUp()).thenAnswer((_) async => const Failure('device unreachable'));
+      when(repo.volumeUp())
+          .thenAnswer((_) async => const Failure('device unreachable'));
 
       await vm.onVolumeUp();
 
@@ -92,7 +90,8 @@ void main() {
 
       await vm.onVolumeDown();
 
-      expect(states, containsAllInOrder([CommandState.sending, CommandState.success]));
+      expect(states,
+          containsAllInOrder([CommandState.sending, CommandState.success]));
       verify(repo.volumeDown()).called(1);
     });
   });
@@ -114,7 +113,8 @@ void main() {
 
   group('onSetInput', () {
     test('updates currentInput on success', () async {
-      when(repo.setInput(SherwoodInput.cd)).thenAnswer((_) async => voidSuccess);
+      when(repo.setInput(SherwoodInput.cd))
+          .thenAnswer((_) async => voidSuccess);
 
       await vm.onSetInput(SherwoodInput.cd);
 
@@ -123,7 +123,8 @@ void main() {
     });
 
     test('does NOT update currentInput on failure', () async {
-      when(repo.setInput(SherwoodInput.tuner)).thenAnswer((_) async => const Failure('IR failed'));
+      when(repo.setInput(SherwoodInput.tuner))
+          .thenAnswer((_) async => const Failure('IR failed'));
 
       await vm.onSetInput(SherwoodInput.tuner);
 
@@ -139,29 +140,6 @@ void main() {
 
       await vm.onSetInput(SherwoodInput.tvAux);
       expect(vm.currentInput, SherwoodInput.tvAux);
-    });
-  });
-
-  // ─── Set Surround Mode ────────────────────────────────────────────────────
-
-  group('onSetSurroundMode', () {
-    test('updates currentMode on success', () async {
-      when(repo.setSurroundMode(SherwoodSurroundMode.heavy)).thenAnswer((_) async => voidSuccess);
-
-      await vm.onSetSurroundMode(SherwoodSurroundMode.heavy);
-
-      expect(vm.currentMode, SherwoodSurroundMode.heavy);
-      expect(vm.state, CommandState.success);
-    });
-
-    test('does NOT update currentMode on failure', () async {
-      when(repo.setSurroundMode(SherwoodSurroundMode.soft))
-          .thenAnswer((_) async => const Failure('timeout'));
-
-      await vm.onSetSurroundMode(SherwoodSurroundMode.soft);
-
-      expect(vm.currentMode, isNull);
-      expect(vm.state, CommandState.error);
     });
   });
 

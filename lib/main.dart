@@ -9,7 +9,6 @@ import 'features/sherwood/data/sherwood_repository_impl.dart';
 import 'features/sherwood/domain/use_cases/mute_toggle_use_case.dart';
 import 'features/sherwood/domain/use_cases/power_use_case.dart';
 import 'features/sherwood/domain/use_cases/set_input_use_case.dart';
-import 'features/sherwood/domain/use_cases/set_surround_mode_use_case.dart';
 import 'features/sherwood/domain/use_cases/volume_down_use_case.dart';
 import 'features/sherwood/domain/use_cases/volume_up_use_case.dart';
 import 'features/sherwood/presentation/sherwood_screen.dart';
@@ -60,7 +59,6 @@ class RemoteControlApp extends StatelessWidget {
             volumeDown: VolumeDownUseCase(sherwoodRepo),
             muteToggle: MuteToggleUseCase(sherwoodRepo),
             setInput: SetInputUseCase(sherwoodRepo),
-            setSurroundMode: SetSurroundModeUseCase(sherwoodRepo),
           ),
         ),
         // Sony CDP
@@ -187,9 +185,13 @@ class _DeviceCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+                    Text(title,
+                        style: const TextStyle(
+                            fontSize: 17, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 4),
-                    Text(subtitle, style: const TextStyle(fontSize: 13, color: Colors.black54)),
+                    Text(subtitle,
+                        style: const TextStyle(
+                            fontSize: 13, color: Colors.black54)),
                   ],
                 ),
               ),

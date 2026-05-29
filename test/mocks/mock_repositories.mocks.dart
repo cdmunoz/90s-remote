@@ -8,12 +8,12 @@ import 'dart:async' as _i3;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mockito/src/dummies.dart' as _i5;
 import 'package:remote_control/core/result.dart' as _i4;
-import 'package:remote_control/features/sherwood/domain/models/sherwood_input.dart' as _i6;
-import 'package:remote_control/features/sherwood/domain/models/sherwood_surround_mode.dart' as _i7;
+import 'package:remote_control/features/sherwood/domain/models/sherwood_input.dart'
+    as _i6;
 import 'package:remote_control/features/sherwood/domain/repositories/sherwood_repository.dart'
     as _i2;
 import 'package:remote_control/features/sony_cdp/domain/repositories/sony_cdp_repository.dart'
-    as _i8;
+    as _i7;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -33,7 +33,8 @@ import 'package:remote_control/features/sony_cdp/domain/repositories/sony_cdp_re
 /// A class which mocks [SherwoodRepository].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSherwoodRepository extends _i1.Mock implements _i2.SherwoodRepository {
+class MockSherwoodRepository extends _i1.Mock
+    implements _i2.SherwoodRepository {
   MockSherwoodRepository() {
     _i1.throwOnMissingStub(this);
   }
@@ -44,7 +45,8 @@ class MockSherwoodRepository extends _i1.Mock implements _i2.SherwoodRepository 
           #power,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #power,
@@ -59,7 +61,8 @@ class MockSherwoodRepository extends _i1.Mock implements _i2.SherwoodRepository 
           #volumeUp,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #volumeUp,
@@ -74,7 +77,8 @@ class MockSherwoodRepository extends _i1.Mock implements _i2.SherwoodRepository 
           #volumeDown,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #volumeDown,
@@ -89,7 +93,8 @@ class MockSherwoodRepository extends _i1.Mock implements _i2.SherwoodRepository 
           #mute,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #mute,
@@ -99,32 +104,18 @@ class MockSherwoodRepository extends _i1.Mock implements _i2.SherwoodRepository 
       ) as _i3.Future<_i4.Result<void>>);
 
   @override
-  _i3.Future<_i4.Result<void>> setInput(_i6.SherwoodInput? input) => (super.noSuchMethod(
+  _i3.Future<_i4.Result<void>> setInput(_i6.SherwoodInput? input) =>
+      (super.noSuchMethod(
         Invocation.method(
           #setInput,
           [input],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #setInput,
             [input],
-          ),
-        )),
-      ) as _i3.Future<_i4.Result<void>>);
-
-  @override
-  _i3.Future<_i4.Result<void>> setSurroundMode(_i7.SherwoodSurroundMode? mode) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #setSurroundMode,
-          [mode],
-        ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
-          this,
-          Invocation.method(
-            #setSurroundMode,
-            [mode],
           ),
         )),
       ) as _i3.Future<_i4.Result<void>>);
@@ -133,7 +124,7 @@ class MockSherwoodRepository extends _i1.Mock implements _i2.SherwoodRepository 
 /// A class which mocks [SonyCdpRepository].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSonyCdpRepository extends _i1.Mock implements _i8.SonyCdpRepository {
+class MockSonyCdpRepository extends _i1.Mock implements _i7.SonyCdpRepository {
   MockSonyCdpRepository() {
     _i1.throwOnMissingStub(this);
   }
@@ -144,7 +135,8 @@ class MockSonyCdpRepository extends _i1.Mock implements _i8.SonyCdpRepository {
           #play,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #play,
@@ -159,7 +151,8 @@ class MockSonyCdpRepository extends _i1.Mock implements _i8.SonyCdpRepository {
           #pause,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #pause,
@@ -174,7 +167,8 @@ class MockSonyCdpRepository extends _i1.Mock implements _i8.SonyCdpRepository {
           #stop,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #stop,
@@ -189,7 +183,8 @@ class MockSonyCdpRepository extends _i1.Mock implements _i8.SonyCdpRepository {
           #openClose,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #openClose,
@@ -204,7 +199,8 @@ class MockSonyCdpRepository extends _i1.Mock implements _i8.SonyCdpRepository {
           #nextTrack,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #nextTrack,
@@ -219,7 +215,8 @@ class MockSonyCdpRepository extends _i1.Mock implements _i8.SonyCdpRepository {
           #prevTrack,
           [],
         ),
-        returnValue: _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
+        returnValue:
+            _i3.Future<_i4.Result<void>>.value(_i5.dummyValue<_i4.Result<void>>(
           this,
           Invocation.method(
             #prevTrack,

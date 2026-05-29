@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../../generated/l10n.dart';
 import '../domain/models/sherwood_input.dart';
-import '../domain/models/sherwood_surround_mode.dart';
 import 'sherwood_view_model.dart';
 
 class SherwoodScreen extends StatelessWidget {
@@ -87,24 +86,6 @@ class SherwoodScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
-
-              // ── Surround Mode ────────────────────────────────────────────
-              _SectionLabel(s.sherwoodSectionSurround),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: SherwoodSurroundMode.values
-                    .map(
-                      (mode) => _ModeChip(
-                        mode: mode,
-                        isSelected: vm.currentMode == mode,
-                        onTap: vm.isBusy ? null : () => vm.onSetSurroundMode(mode),
-                      ),
-                    )
-                    .toList(),
-              ),
               const SizedBox(height: 16),
 
               // ── Error feedback ───────────────────────────────────────────
@@ -163,7 +144,9 @@ class _RemoteButton extends StatelessWidget {
             children: [
               Icon(icon, size: 28, color: effectiveColor),
               const SizedBox(height: 6),
-              Text(label, style: TextStyle(fontWeight: FontWeight.w600, color: effectiveColor)),
+              Text(label,
+                  style: TextStyle(
+                      fontWeight: FontWeight.w600, color: effectiveColor)),
             ],
           ),
         ),
@@ -184,7 +167,9 @@ class _InputButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isSelected ? Theme.of(context).colorScheme.primary : Colors.grey.shade200;
+    final color = isSelected
+        ? Theme.of(context).colorScheme.primary
+        : Colors.grey.shade200;
     final textColor = isSelected ? Colors.white : Colors.black87;
 
     return Material(
@@ -197,7 +182,9 @@ class _InputButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
-              Icon(Icons.input, size: 20, color: isSelected ? Colors.white70 : Colors.black38),
+              Icon(Icons.input,
+                  size: 20,
+                  color: isSelected ? Colors.white70 : Colors.black38),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -205,7 +192,8 @@ class _InputButton extends StatelessWidget {
                   children: [
                     Text(
                       input.label,
-                      style: TextStyle(fontWeight: FontWeight.bold, color: textColor),
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: textColor),
                     ),
                     Text(
                       input.description,
@@ -217,32 +205,12 @@ class _InputButton extends StatelessWidget {
                   ],
                 ),
               ),
-              if (isSelected) const Icon(Icons.check, color: Colors.white, size: 18),
+              if (isSelected)
+                const Icon(Icons.check, color: Colors.white, size: 18),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _ModeChip extends StatelessWidget {
-  const _ModeChip({
-    required this.mode,
-    required this.isSelected,
-    required this.onTap,
-  });
-  final SherwoodSurroundMode mode;
-  final bool isSelected;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return FilterChip(
-      label: Text(mode.label),
-      selected: isSelected,
-      onSelected: onTap == null ? null : (_) => onTap!(),
-      tooltip: mode.description,
     );
   }
 }
@@ -258,10 +226,13 @@ class _StatusIcon extends StatelessWidget {
           CommandState.sending => const SizedBox(
               width: 20,
               height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+              child: CircularProgressIndicator(
+                  strokeWidth: 2, color: Colors.white),
             ),
-          CommandState.success => const Icon(Icons.check_circle, color: Colors.greenAccent),
-          CommandState.error => const Icon(Icons.error_outline, color: Colors.redAccent),
+          CommandState.success =>
+            const Icon(Icons.check_circle, color: Colors.greenAccent),
+          CommandState.error =>
+            const Icon(Icons.error_outline, color: Colors.redAccent),
           CommandState.idle => const SizedBox.shrink(),
         },
       );
@@ -283,7 +254,9 @@ class _ErrorBanner extends StatelessWidget {
           children: [
             const Icon(Icons.error_outline, color: Colors.red, size: 18),
             const SizedBox(width: 8),
-            Expanded(child: Text(message, style: const TextStyle(color: Colors.red, fontSize: 13))),
+            Expanded(
+                child: Text(message,
+                    style: const TextStyle(color: Colors.red, fontSize: 13))),
           ],
         ),
       );
