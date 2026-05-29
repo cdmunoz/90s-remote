@@ -77,7 +77,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 20),
               _ConnectionStatus(
-                  state: vm.connectionState, error: vm.errorMessage),
+                state: vm.connectionState,
+                error: vm.errorMessage,
+              ),
             ],
           ),
         ),
@@ -107,8 +109,10 @@ class _ConnectionStatus extends StatelessWidget {
           children: [
             const Icon(Icons.check_circle, color: Colors.green),
             const SizedBox(width: 8),
-            Text(s.settingsConnected,
-                style: const TextStyle(color: Colors.green)),
+            Text(
+              s.settingsConnected,
+              style: const TextStyle(color: Colors.green),
+            ),
           ],
         ),
       BroadlinkConnectionState.error => Row(

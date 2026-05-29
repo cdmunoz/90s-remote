@@ -144,9 +144,13 @@ class _RemoteButton extends StatelessWidget {
             children: [
               Icon(icon, size: 28, color: effectiveColor),
               const SizedBox(height: 6),
-              Text(label,
-                  style: TextStyle(
-                      fontWeight: FontWeight.w600, color: effectiveColor)),
+              Text(
+                label,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: effectiveColor,
+                ),
+              ),
             ],
           ),
         ),
@@ -182,9 +186,11 @@ class _InputButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
-              Icon(Icons.input,
-                  size: 20,
-                  color: isSelected ? Colors.white70 : Colors.black38),
+              Icon(
+                Icons.input,
+                size: 20,
+                color: isSelected ? Colors.white70 : Colors.black38,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -193,7 +199,9 @@ class _InputButton extends StatelessWidget {
                     Text(
                       input.label,
                       style: TextStyle(
-                          fontWeight: FontWeight.bold, color: textColor),
+                        fontWeight: FontWeight.bold,
+                        color: textColor,
+                      ),
                     ),
                     Text(
                       input.description,
@@ -227,7 +235,9 @@ class _StatusIcon extends StatelessWidget {
               width: 20,
               height: 20,
               child: CircularProgressIndicator(
-                  strokeWidth: 2, color: Colors.white),
+                strokeWidth: 2,
+                color: Colors.white,
+              ),
             ),
           CommandState.success =>
             const Icon(Icons.check_circle, color: Colors.greenAccent),
@@ -255,8 +265,11 @@ class _ErrorBanner extends StatelessWidget {
             const Icon(Icons.error_outline, color: Colors.red, size: 18),
             const SizedBox(width: 8),
             Expanded(
-                child: Text(message,
-                    style: const TextStyle(color: Colors.red, fontSize: 13))),
+              child: Text(
+                message,
+                style: const TextStyle(color: Colors.red, fontSize: 13),
+              ),
+            ),
           ],
         ),
       );

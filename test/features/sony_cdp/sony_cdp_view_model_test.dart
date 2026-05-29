@@ -51,8 +51,10 @@ void main() {
 
       await vm.onPlay();
 
-      expect(states,
-          containsAllInOrder([CommandState.sending, CommandState.success]));
+      expect(
+        states,
+        containsAllInOrder([CommandState.sending, CommandState.success]),
+      );
       verify(repo.play()).called(1);
     });
 

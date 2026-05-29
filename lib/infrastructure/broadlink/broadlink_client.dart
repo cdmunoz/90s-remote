@@ -262,8 +262,10 @@ class BroadlinkClient {
               name: _logTag,
             );
           } catch (e) {
-            developer.log('sendIr ← could not decrypt response: $e',
-                name: _logTag);
+            developer.log(
+              'sendIr ← could not decrypt response: $e',
+              name: _logTag,
+            );
           }
         }
         _authenticated = false; // force re-auth on next attempt

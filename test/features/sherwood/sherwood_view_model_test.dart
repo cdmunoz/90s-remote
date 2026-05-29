@@ -51,8 +51,10 @@ void main() {
 
       await vm.onVolumeUp();
 
-      expect(states,
-          containsAllInOrder([CommandState.sending, CommandState.success]));
+      expect(
+        states,
+        containsAllInOrder([CommandState.sending, CommandState.success]),
+      );
     });
 
     test('goes sending → error on Failure', () async {
@@ -90,8 +92,10 @@ void main() {
 
       await vm.onVolumeDown();
 
-      expect(states,
-          containsAllInOrder([CommandState.sending, CommandState.success]));
+      expect(
+        states,
+        containsAllInOrder([CommandState.sending, CommandState.success]),
+      );
       verify(repo.volumeDown()).called(1);
     });
   });
