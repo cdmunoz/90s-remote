@@ -1,4 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required for UDP socket communication with the Broadlink RM4 Mini -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Required for broadcast/multicast UDP discovery packets -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
     <application
         android:label="90s Remote"
         android:name="${applicationName}"
