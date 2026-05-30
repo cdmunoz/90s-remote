@@ -43,12 +43,10 @@ class SonyCdpViewModel extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
   bool get isBusy => _state == CommandState.sending;
 
-  Future<void> onPlay() =>
-      _run('play', () => _play.execute(NoParams.instance));
+  Future<void> onPlay() => _run('play', () => _play.execute(NoParams.instance));
   Future<void> onPause() =>
       _run('pause', () => _pause.execute(NoParams.instance));
-  Future<void> onStop() =>
-      _run('stop', () => _stop.execute(NoParams.instance));
+  Future<void> onStop() => _run('stop', () => _stop.execute(NoParams.instance));
   Future<void> onOpenClose() =>
       _run('openClose', () => _openClose.execute(NoParams.instance));
   Future<void> onNextTrack() =>
