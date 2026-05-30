@@ -204,6 +204,11 @@ class BroadlinkClient {
   ///     len = irBlock.length + 4. Verified against python-broadlink 0.19.0
   ///     against an RM4 Mini (0x520c).
   Future<VoidResult> sendIr(Uint8List irBlock) async {
+    // TODO(debug): remove once Sony CDP play/stop are verified.
+    developer.log(
+      'sendIr → incoming irBlock (${irBlock.length} bytes) = ${_hex(irBlock)}',
+      name: _logTag,
+    );
     if (!_authenticated) {
       final authResult = await authenticate();
       if (authResult.isFailure) return authResult;
@@ -236,6 +241,11 @@ class BroadlinkClient {
         'sendIr → host=$host devtype=0x${_deviceType.toRadixString(16)} '
         'wrappedBytes=${wrapped.length} '
         'prefix=${_hex(wrapped.sublist(0, wrapped.length.clamp(0, 8)))}',
+        name: _logTag,
+      );
+      // TODO(debug): remove once Sony CDP play/stop are verified.
+      developer.log(
+        'sendIr → full wrapped payload = ${_hex(wrapped)}',
         name: _logTag,
       );
       final response = await _sendPacket(0x6a, wrapped);

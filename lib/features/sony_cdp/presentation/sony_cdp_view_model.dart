@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter/foundation.dart';
 
 import '../../../core/result.dart';
@@ -41,23 +43,36 @@ class SonyCdpViewModel extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
   bool get isBusy => _state == CommandState.sending;
 
-  Future<void> onPlay() => _run(() => _play.execute(NoParams.instance));
-  Future<void> onPause() => _run(() => _pause.execute(NoParams.instance));
-  Future<void> onStop() => _run(() => _stop.execute(NoParams.instance));
+  Future<void> onPlay() =>
+      _run('play', () => _play.execute(NoParams.instance));
+  Future<void> onPause() =>
+      _run('pause', () => _pause.execute(NoParams.instance));
+  Future<void> onStop() =>
+      _run('stop', () => _stop.execute(NoParams.instance));
   Future<void> onOpenClose() =>
-      _run(() => _openClose.execute(NoParams.instance));
+      _run('openClose', () => _openClose.execute(NoParams.instance));
   Future<void> onNextTrack() =>
-      _run(() => _nextTrack.execute(NoParams.instance));
+      _run('nextTrack', () => _nextTrack.execute(NoParams.instance));
   Future<void> onPrevTrack() =>
-      _run(() => _prevTrack.execute(NoParams.instance));
+      _run('prevTrack', () => _prevTrack.execute(NoParams.instance));
 
-  Future<void> _run(Future<dynamic> Function() action) async {
+  Future<void> _run(String command, Future<dynamic> Function() action) async {
+    // TODO(debug): remove once Sony CDP play/stop are verified.
+    developer.log('command "$command" → sending', name: 'sony_cdp');
     _setState(CommandState.sending);
     final result = await action();
     if (result is Failure) {
       _errorMessage = localizeFailure(result);
+      // TODO(debug): remove once Sony CDP play/stop are verified.
+      developer.log(
+        'command "$command" ← FAILURE code=${result.code} '
+        'detail=${result.detail} message="${result.message}"',
+        name: 'sony_cdp',
+      );
       _setState(CommandState.error);
     } else {
+      // TODO(debug): remove once Sony CDP play/stop are verified.
+      developer.log('command "$command" ← success', name: 'sony_cdp');
       _setState(CommandState.success);
     }
     _scheduleIdleReset();
