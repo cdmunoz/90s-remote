@@ -1,7 +1,7 @@
 {
   "@@locale": "es_MX",
 
-  "appTitle": "Classic Remote 90s",
+  "appTitle": "90s Remote",
   "@appTitle": { "description": "App bar title shown on the home screen" },
 
   "homeSherwoodTitle": "Sherwood RD-6105",

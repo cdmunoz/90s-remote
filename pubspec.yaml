@@ -23,9 +23,21 @@ dev_dependencies:
   mockito: ^5.4.4
   build_runner: ^2.4.13
   intl_utils: ^2.8.7
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: 'assets/icons/icon.png'
+  adaptive_icon_background: '#FFF8E7'
+  adaptive_icon_foreground: 'assets/icons/icon.png'
+  min_sdk_android: 21
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/icons/
 
 flutter_intl:
   enabled: true
