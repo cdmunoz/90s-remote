@@ -23,7 +23,7 @@ const _logTag = 'broadlink';
 class BroadlinkClient {
   BroadlinkClient({required this.host, this.port = 80});
 
-  final String host;
+  String host;
   final int port;
 
   // ── Protocol constants ───────────────────────────────────────────────────
@@ -80,6 +80,9 @@ class BroadlinkClient {
   // firmwares as a possible replay attack.
   int _count = Random().nextInt(0xffff);
   bool _authenticated = false;
+
+  /// Clears the authenticated session. Call this when the host IP changes.
+  void resetAuth() => _authenticated = false;
 
   // ─────────────────────────────────────────────────────────────────────────
   // Authentication

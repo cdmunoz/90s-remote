@@ -10,11 +10,15 @@ import '../domain/models/device_config.dart';
 enum BroadlinkConnectionState { idle, testing, connected, error }
 
 class SettingsViewModel extends ChangeNotifier {
-  SettingsViewModel(this._prefs) {
+  /// [liveClient] is the shared BroadlinkClient used by all device repositories.
+  /// Updating the IP here also updates the live client so changes take effect
+  /// immediately without restarting the app.
+  SettingsViewModel(this._prefs, this._liveClient) {
     _load();
   }
 
   final SharedPreferences _prefs;
+  final BroadlinkClient _liveClient;
   static const _keyIp = 'broadlink_ip';
 
   DeviceConfig _config =
@@ -37,6 +41,10 @@ class SettingsViewModel extends ChangeNotifier {
   Future<void> saveIp(String ip) async {
     await _prefs.setString(_keyIp, ip);
     _config = _config.copyWith(broadlinkIp: ip);
+    // Update the live shared client so repositories use the new IP immediately.
+    _liveClient
+      ..host = ip
+      ..resetAuth();
     notifyListeners();
   }
 
@@ -45,8 +53,8 @@ class SettingsViewModel extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
 
-    final client = BroadlinkClient(host: _config.broadlinkIp);
-    final result = await client.authenticate();
+    // Test against the live client (same instance used by all repositories).
+    final result = await _liveClient.authenticate();
 
     if (result is Failure) {
       _connectionState = BroadlinkConnectionState.error;

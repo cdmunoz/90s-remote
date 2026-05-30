@@ -43,7 +43,9 @@ class RemoteControlApp extends StatelessWidget {
 
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => SettingsViewModel(prefs)),
+        ChangeNotifierProvider(
+          create: (_) => SettingsViewModel(prefs, broadlinkClient),
+        ),
         ChangeNotifierProvider(
           create: (_) => SherwoodViewModel(
             power: PowerUseCase(sherwoodRepo),
