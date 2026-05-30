@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
+import 'package:remote_control/core/command_state.dart';
 import 'package:remote_control/core/result.dart';
 import 'package:remote_control/features/sherwood/domain/models/sherwood_input.dart';
 import 'package:remote_control/features/sherwood/domain/use_cases/mute_toggle_use_case.dart';

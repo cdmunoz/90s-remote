@@ -2,6 +2,7 @@ import 'dart:developer' as developer;
 
 import 'package:flutter/foundation.dart';
 
+import '../../../core/command_state.dart';
 import '../../../core/result.dart';
 import '../../../core/use_case.dart';
 import '../../../infrastructure/broadlink/broadlink_error.dart';
@@ -11,8 +12,6 @@ import '../domain/use_cases/power_use_case.dart';
 import '../domain/use_cases/set_input_use_case.dart';
 import '../domain/use_cases/volume_down_use_case.dart';
 import '../domain/use_cases/volume_up_use_case.dart';
-
-enum CommandState { idle, sending, success, error }
 
 class SherwoodViewModel extends ChangeNotifier {
   SherwoodViewModel({

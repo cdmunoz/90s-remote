@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/command_state.dart';
 import '../../../core/result.dart';
 import '../../../core/use_case.dart';
 import '../../../infrastructure/broadlink/broadlink_error.dart';
@@ -9,8 +10,6 @@ import '../domain/use_cases/pause_use_case.dart';
 import '../domain/use_cases/play_use_case.dart';
 import '../domain/use_cases/prev_track_use_case.dart';
 import '../domain/use_cases/stop_use_case.dart';
-
-enum CommandState { idle, sending, success, error }
 
 class SonyCdpViewModel extends ChangeNotifier {
   SonyCdpViewModel({

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
+import 'package:remote_control/core/command_state.dart';
 import 'package:remote_control/core/result.dart';
 import 'package:remote_control/features/sony_cdp/domain/use_cases/next_track_use_case.dart';
 import 'package:remote_control/features/sony_cdp/domain/use_cases/open_close_use_case.dart';
