@@ -9,7 +9,6 @@ import 'package:encrypt/encrypt.dart';
 import '../../core/result.dart';
 import 'broadlink_error.dart';
 
-// TODO(debug): remove temporary verbose logging once Sherwood CD path is stable.
 const _logTag = 'broadlink';
 
 /// Broadlink RM4 Mini client — implements the proprietary binary UDP protocol.
@@ -108,31 +107,15 @@ class BroadlinkClient {
       // Discover the device MAC before auth.
       // python-broadlink does this via broadcast; we target the known IP directly.
       // The discovery response has the MAC at bytes 0x3a–0x3f (reversed).
-      developer.log('authenticate → discovering mac host=$host', name: _logTag);
       final discoveredMac = await _discoverMac();
       if (discoveredMac != null) {
         _mac = discoveredMac;
-        developer.log(
-          'authenticate ← discovered mac = ${_hex(_mac)}',
-          name: _logTag,
-        );
-      } else {
-        developer.log(
-          'authenticate ← discovery failed — mac stays zeros',
-          name: _logTag,
-        );
       }
 
-      developer.log('authenticate → host=$host', name: _logTag);
       final response = await _sendPacket(0x65, payload);
       if (response == null) {
-        developer.log('authenticate ← null response (timeout?)', name: _logTag);
         return const Failure<void>.coded(BroadlinkError.authNoResponse);
       }
-      developer.log(
-        'authenticate ← responseBytes=${response.length}',
-        name: _logTag,
-      );
 
       // Check the error code in the response header (bytes 0x22–0x23).
       // A non-zero code usually means the device is locked for local control.
@@ -169,18 +152,6 @@ class BroadlinkClient {
       // The auth response echoes our own MAC (zeros) at 0x2a–0x2f, not the
       // device MAC. The real MAC was obtained via _discoverMac() called above.
 
-      // ── Diagnostic dump (TODO: remove once IR path is verified) ──────────
-      developer.log('authenticate ← session id  = ${_hex(_id)}', name: _logTag);
-      developer.log(
-        'authenticate ← session key = ${_hex(_key)}',
-        name: _logTag,
-      );
-      developer.log(
-        'authenticate ← session mac = ${_hex(_mac)}',
-        name: _logTag,
-      );
-      // ─────────────────────────────────────────────────────────────────────
-
       _authenticated = true;
       return voidSuccess;
     } on SocketException catch (e) {
@@ -204,11 +175,6 @@ class BroadlinkClient {
   ///     len = irBlock.length + 4. Verified against python-broadlink 0.19.0
   ///     against an RM4 Mini (0x520c).
   Future<VoidResult> sendIr(Uint8List irBlock) async {
-    // TODO(debug): remove once Sony CDP play/stop are verified.
-    developer.log(
-      'sendIr → incoming irBlock (${irBlock.length} bytes) = ${_hex(irBlock)}',
-      name: _logTag,
-    );
     if (!_authenticated) {
       final authResult = await authenticate();
       if (authResult.isFailure) return authResult;
@@ -237,47 +203,13 @@ class BroadlinkClient {
     }
 
     try {
-      developer.log(
-        'sendIr → host=$host devtype=0x${_deviceType.toRadixString(16)} '
-        'wrappedBytes=${wrapped.length} '
-        'prefix=${_hex(wrapped.sublist(0, wrapped.length.clamp(0, 8)))}',
-        name: _logTag,
-      );
-      // TODO(debug): remove once Sony CDP play/stop are verified.
-      developer.log(
-        'sendIr → full wrapped payload = ${_hex(wrapped)}',
-        name: _logTag,
-      );
       final response = await _sendPacket(0x6a, wrapped);
       if (response == null) {
-        developer.log('sendIr ← null response (timeout?)', name: _logTag);
         return const Failure<void>.coded(BroadlinkError.sendNoResponse);
       }
       // Check error code in response (bytes 0x22–0x23)
       final errorCode = response[0x22] | (response[0x23] << 8);
-      developer.log(
-        'sendIr ← responseBytes=${response.length} errorCode=0x${errorCode.toRadixString(16)}',
-        name: _logTag,
-      );
-      // TODO(debug): dump full response while diagnosing 0xfffb.
-      developer.log('sendIr ← raw response = ${_hex(response)}', name: _logTag);
       if (errorCode != 0) {
-        // TODO(debug): decrypt the response payload to see what the device
-        // actually returned for diagnosis.
-        if (response.length > 0x38) {
-          try {
-            final decrypted = _decrypt(response.sublist(0x38), _key, _iv);
-            developer.log(
-              'sendIr ← decrypted response payload = ${_hex(decrypted)}',
-              name: _logTag,
-            );
-          } catch (e) {
-            developer.log(
-              'sendIr ← could not decrypt response: $e',
-              name: _logTag,
-            );
-          }
-        }
         _authenticated = false; // force re-auth on next attempt
         return Failure<void>.coded(
           BroadlinkError.sendDeviceError,
@@ -286,15 +218,8 @@ class BroadlinkClient {
       }
       return voidSuccess;
     } on SocketException catch (e) {
-      developer.log('sendIr ← SocketException: ${e.message}', name: _logTag);
       return Failure<void>.coded(BroadlinkError.sendNetwork, detail: e.message);
-    } catch (e, st) {
-      developer.log(
-        'sendIr ← exception',
-        name: _logTag,
-        error: e,
-        stackTrace: st,
-      );
+    } catch (e) {
       return Failure<void>.coded(BroadlinkError.sendUnexpected, detail: '$e');
     }
   }
@@ -316,11 +241,6 @@ class BroadlinkClient {
     }
 
     // Encrypt payload with the session key.
-    developer.log(
-      '_sendPacket cmd=0x${command.toRadixString(16)} '
-      'iv=${_hex(_iv)} key=${_hex(_key)}',
-      name: _logTag,
-    );
     final encryptedPayload = _encrypt(paddedPayload, _key, _iv);
 
     // Build the packet header (0x38 bytes)
@@ -368,18 +288,6 @@ class BroadlinkClient {
     final fullPacket = Uint8List(packet.length + encryptedPayload.length);
     fullPacket.setAll(0, packet);
     fullPacket.setAll(packet.length, encryptedPayload);
-
-    // TODO(debug): dump header bytes so we can compare against python-broadlink.
-    developer.log(
-      '_sendPacket header[0x00-0x37] = ${_hex(packet)}',
-      name: _logTag,
-    );
-    developer.log(
-      '_sendPacket counter=$_count payloadChecksum=0x${payloadChecksum.toRadixString(16)} '
-      'headerChecksum=0x${headerChecksum.toRadixString(16)} '
-      'encPayloadBytes=${encryptedPayload.length}',
-      name: _logTag,
-    );
 
     // Send via UDP and wait for response
     final socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
@@ -530,11 +438,6 @@ class BroadlinkClient {
       packet[0x20] = checksum & 0xff;
       packet[0x21] = checksum >> 8;
 
-      developer.log(
-        '_discoverMac → broadcast=$broadcastAddr + unicast=$host '
-        'localIp=$localIp localPort=$localPort',
-        name: _logTag,
-      );
       // Send to both broadcast and the known host — broadcast can be flaky on
       // some networks/phones, but the device also answers to direct unicast.
       socket.send(packet, InternetAddress(broadcastAddr), port);
@@ -544,24 +447,13 @@ class BroadlinkClient {
         if (event == RawSocketEvent.read) {
           final datagram = socket.receive();
           if (datagram == null) continue;
-          developer.log(
-            '_discoverMac ← from=${datagram.address.address} len=${datagram.data.length}',
-            name: _logTag,
-          );
           // Only accept the response from our target device.
           if (datagram.address.address != host) continue;
           if (datagram.data.length < 0x40) continue;
 
           // Device type is at bytes 0x34–0x35 (little-endian) of the discovery
-          // response. Stored for logging / future use; the per-packet header
-          // uses the constant 0x2a27, NOT this value.
-          final discoveredType =
-              datagram.data[0x34] | (datagram.data[0x35] << 8);
-          _deviceType = discoveredType;
-          developer.log(
-            '_discoverMac ← devtype=0x${discoveredType.toRadixString(16).padLeft(4, '0')}',
-            name: _logTag,
-          );
+          // response. The per-packet header uses the constant 0x2a27, NOT this.
+          _deviceType = datagram.data[0x34] | (datagram.data[0x35] << 8);
 
           final mac = Uint8List.fromList(
             datagram.data.sublist(0x3a, 0x40).reversed.toList(),
@@ -578,8 +470,4 @@ class BroadlinkClient {
     }
     return null;
   }
-
-  /// Formats bytes as a colon-separated hex string for logging.
-  static String _hex(List<int> bytes) =>
-      bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join(':');
 }
