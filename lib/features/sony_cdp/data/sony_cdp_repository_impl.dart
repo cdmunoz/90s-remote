@@ -10,24 +10,27 @@ class SonyCdpRepositoryImpl implements SonyCdpRepository {
   const SonyCdpRepositoryImpl(this._client);
   final BroadlinkClient _client;
 
+  Future<VoidResult> _sendRaw(String rawHex) =>
+      _client.sendIr(BroadlinkRawIr.parse(rawHex));
+
   Future<VoidResult> _send(String prontoHex) =>
       _client.sendIr(ProntoToBroadlink.convert(prontoHex));
 
   @override
-  Future<VoidResult> play() => _send(SonyCdpIrCodes.play);
+  Future<VoidResult> play() => _sendRaw(SonyCdpIrCodes.playRaw);
 
   @override
-  Future<VoidResult> pause() => _send(SonyCdpIrCodes.pause);
+  Future<VoidResult> pause() => _sendRaw(SonyCdpIrCodes.pauseRaw);
 
   @override
-  Future<VoidResult> stop() => _send(SonyCdpIrCodes.stop);
+  Future<VoidResult> stop() => _sendRaw(SonyCdpIrCodes.stopRaw);
 
   @override
   Future<VoidResult> openClose() => _send(SonyCdpIrCodes.openClose);
 
   @override
-  Future<VoidResult> nextTrack() => _send(SonyCdpIrCodes.nextTrack);
+  Future<VoidResult> nextTrack() => _sendRaw(SonyCdpIrCodes.nextRaw);
 
   @override
-  Future<VoidResult> prevTrack() => _send(SonyCdpIrCodes.prevTrack);
+  Future<VoidResult> prevTrack() => _sendRaw(SonyCdpIrCodes.prevRaw);
 }

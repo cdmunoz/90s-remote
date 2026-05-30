@@ -84,3 +84,21 @@ abstract final class ProntoToBroadlink {
     return irBlock;
   }
 }
+
+/// Parses an IR code already in raw Broadlink hex (e.g. learned via the
+/// Broadlink app or python-broadlink) into the bytes [BroadlinkClient.sendIr]
+/// expects. Unlike [ProntoToBroadlink.convert] this does no protocol
+/// conversion — the hex must already start with 0x26 (IR) and carry its own
+/// length header.
+abstract final class BroadlinkRawIr {
+  static Uint8List parse(String rawHex) {
+    final clean = rawHex.replaceAll(RegExp(r'\s+'), '');
+    assert(clean.length.isEven, 'Hex string must have an even length');
+    final bytes = Uint8List(clean.length ~/ 2);
+    for (var i = 0; i < bytes.length; i++) {
+      bytes[i] = int.parse(clean.substring(i * 2, i * 2 + 2), radix: 16);
+    }
+    assert(bytes[0] == 0x26, 'Expected a 0x26 (IR) Broadlink block');
+    return bytes;
+  }
+}
