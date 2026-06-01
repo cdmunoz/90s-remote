@@ -4,6 +4,10 @@ A WiFi IR remote control for classic 90s audio equipment, built with Flutter. Se
 
 > Built to control a **Sherwood RD-6105** AV Receiver and a **Sony CDP-M202** CD Player — two vintage units without their physical remotes.
 
+<p align="center">
+  <img src="docs/screenshot.jpeg" alt="90s Remote unified screen" width="320" />
+</p>
+
 ---
 
 ## What it does
